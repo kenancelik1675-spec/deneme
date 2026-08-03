@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Ürün Düzenle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-pencil-square me-2 text-primary"></i>Ürün Düzenle</h4>
+            <p class="text-muted small">Ürün ID: #{{ product.product_id }}</p>
+            <hr>
+            
+            <form action="/urun/{{ product.product_id }}/guncelle" method="POST">
+                <input type="hidden" name="block_id" value="{{ product.block_id }}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">KareKod No</label>
+                    <input type="text" name="etiket_kodu" value="{{ product.etiket_kodu or '' }}" class="form-control" placeholder="Örn: E2E-X5">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Giriş No</label>
+                    <input type="text" name="giris_no" value="{{ product.giris_no or '' }}" class="form-control" placeholder="Örn: G-1002">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ürün Adı</label>
+                    <input type="text" name="product_name" value="{{ product.product_name }}" class="form-control" required>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label fw-semibold">Toplam Miktar</label>
+                        <input type="number" name="total_quantity" value="{{ product.total_quantity }}" class="form-control" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label fw-semibold">Kalan Miktar</label>
+                        <input type="number" name="remaining_quantity" value="{{ product.remaining_quantity }}" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Üretim Tarihi</label>
+                    <input type="date" name="production_date" value="{{ product.production_date or '' }}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Depo Adresi / Konumu</label>
+                    <input type="text" name="warehouse_address" value="{{ product.warehouse_address or '' }}" class="form-control" placeholder="Raf-3, Kat-2">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Açıklama / Notlar</label>
+                    <textarea name="description" class="form-control" rows="3">{{ product.description or '' }}</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Kaydet</button>
+                    <a href="/blok/{{ product.block_id }}/urunler" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

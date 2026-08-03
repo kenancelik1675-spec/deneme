@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}{{ block.block_name }} - Ürünler{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">
+            {{ block.block_name }} - Ürünler
+        </h3>
+        <span class="text-muted small">Bu blokta bulunan tüm ürünler ve stok durumu</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/blok/{{ block_id }}/urun/yeni" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Ürün Ekle
+        </a>
+
+        <a href="/depo/{{ block.warehouse_id }}/bloklar" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+        </a>
+
+    </div>
+</div>
+
+{% if product_summary %}
+<div class="card mb-4">
+    <div class="d-flex align-items-center mb-3">
+        <h6 class="fw-bold mb-0 text-slate-800"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>Stok Özeti (Farklı
+            Girişli Ürünlerin Toplamları)</h6>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-striped align-middle mb-0" style="font-size: 0.8rem;">
+            <thead class="table-light">
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th style="width: 200px;">Toplam Ürün Miktarı</th>
+                    <th style="width: 200px;">Toplam Kalan Miktar</th>
+                    <th style="width: 200px;">Farklı Giriş (Kayıt) Sayısı</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in product_summary %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ item.product_name }}</td>
+                    <td>{{ item.total_quantity }} {{ item.selected_unit or 'adet' }}</td>
+                    <td>
+                        <span class="fw-bold {{ 'text-danger' if item.remaining_quantity == 0 else 'text-success' }}">
+                            {{ item.remaining_quantity }} {{ item.selected_unit or 'adet' }}
+                        </span>
+                    </td>
+                    <td><span class="badge bg-secondary">{{ item.product_count }} Farklı Giriş</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="card p-3 mb-4 shadow-sm border-0">
+    <h6 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+        <i class="bi bi-search text-primary"></i> Ürün Arama & Filtreleme
+    </h6>
+    <form method="GET" action="/blok/{{ block_id }}/urunler">
+        <input type="hidden" name="sort_by" value="{{ sort_by }}">
+        <input type="hidden" name="sort_order" value="{{ sort_order }}">
+        
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label small fw-semibold text-secondary">Stok Ara</label>
+                <input type="text" name="search" value="{{ search }}" class="form-control form-control-sm" placeholder="Ad veya Açıklama">
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label small fw-semibold text-secondary">Depo Adres / Konum</label>
+                <input type="text" name="address" value="{{ address }}" class="form-control form-control-sm" placeholder="Örn: Raf-3">
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <label class="form-label small fw-semibold text-secondary">Min Miktar</label>
+                <input type="number" name="min_qty" value="{{ min_qty }}" class="form-control form-control-sm" placeholder="Minimum adet">
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <label class="form-label small fw-semibold text-secondary">Max Miktar</label>
+                <input type="number" name="max_qty" value="{{ max_qty }}" class="form-control form-control-sm" placeholder="Maksimum adet">
+            </div>
+            <div class="col-lg-2 col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm flex-fill"><i class="bi bi-filter"></i> Filtrele</button>
+                <a href="/blok/{{ block_id }}/urunler" class="btn btn-outline-secondary btn-sm flex-fill">Temizle</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 70px;">S.No</th>
+                    <th style="color: #495057; width: 140px;">KareKod No</th>
+                    <th style="color: #495057; width: 120px;">Giriş No</th>
+                    <th>
+                        <a href="?search={{ search }}&address={{ address }}&min_qty={{ min_qty }}&max_qty={{ max_qty }}&sort_by=product_name&sort_order={{ 'desc' if sort_by == 'product_name' and sort_order == 'asc' else 'asc' }}"
+                            class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Ürün Adı</span>
+                            {% if sort_by == 'product_name' %}
+                            <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                            <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th style="width: 130px;">
+                        <a href="?search={{ search }}&address={{ address }}&min_qty={{ min_qty }}&max_qty={{ max_qty }}&sort_by=total_quantity&sort_order={{ 'desc' if sort_by == 'total_quantity' and sort_order == 'asc' else 'asc' }}"
+                            class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Ürün Miktarı</span>
+                            {% if sort_by == 'total_quantity' %}
+                            <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                            <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th style="width: 130px;">
+                        <a href="?search={{ search }}&address={{ address }}&min_qty={{ min_qty }}&max_qty={{ max_qty }}&sort_by=remaining_quantity&sort_order={{ 'desc' if sort_by == 'remaining_quantity' and sort_order == 'asc' else 'asc' }}"
+                            class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Kalan Miktar</span>
+                            {% if sort_by == 'remaining_quantity' %}
+                            <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                            <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th style="width: 140px;">
+                        <a href="?search={{ search }}&address={{ address }}&min_qty={{ min_qty }}&max_qty={{ max_qty }}&sort_by=production_date&sort_order={{ 'desc' if sort_by == 'production_date' and sort_order == 'asc' else 'asc' }}"
+                            class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Üretim Tarihi</span>
+                            {% if sort_by == 'production_date' %}
+                            <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                            <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th style="color: #495057;">Açıklama</th>
+                    <th>
+                        <a href="?search={{ search }}&address={{ address }}&min_qty={{ min_qty }}&max_qty={{ max_qty }}&sort_by=warehouse_address&sort_order={{ 'desc' if sort_by == 'warehouse_address' and sort_order == 'asc' else 'asc' }}"
+                            class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Depo Adres</span>
+                            {% if sort_by == 'warehouse_address' %}
+                            <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                            <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th class="text-center" style="width: 120px; color: #495057;">Ürün Çıkart</th>
+                    <th class="text-center" style="width: 120px; color: #495057;">Düzenle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if products %}
+                {% for product in products %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>
+                        {% if product.etiket_kodu %}
+                        <code class="text-dark bg-light px-2 py-1 rounded small"
+                            style="background-color: #f1f5f9; font-size: 0.775rem;">{{ product.etiket_kodu }}</code>
+                        {% else %}
+                        <span class="text-muted">-</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ product.giris_no or '-' }}</td>
+                    <td class="fw-bold text-dark">{{ product.product_name }}</td>
+                    <td>{{ product.total_quantity }} {{ product.selected_unit or 'm²' }}</td>
+                    <td>
+                        <span
+                            class="fw-bold {{ 'text-danger' if product.remaining_quantity == 0 else 'text-success' }}">
+                            {{ product.remaining_quantity }} {{ product.selected_unit or 'm²' }}
+                        </span>
+                    </td>
+                    <td>{{ product.production_date or '-' }}</td>
+                    <td>{{ product.description or '-' }}</td>
+                    <td>{{ product.warehouse_address or '-' }}</td>
+                    <td class="text-center">
+                        <a href="/urun/{{ product.product_id }}/stok-cikis"
+                            class="btn btn-outline-danger btn-sm {{ 'disabled' if product.remaining_quantity <= 0 else '' }}">
+                            <i class="bi bi-box-arrow-right"></i> Çıkar
+                        </a>
+                    </td>
+                    <td class="text-center">
+                        <a href="/urun/{{ product.product_id }}/duzenle" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil-square"></i> Düzelt
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="11" class="text-center text-muted py-4">Filtrelere uygun ürün bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

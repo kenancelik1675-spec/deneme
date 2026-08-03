@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Siparişi Düzenle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-pencil me-2 text-primary"></i>Siparişi Düzenle</h4>
+            <p class="text-muted small">Mevcut gelen müşteri sipariş bilgilerini ve durumunu güncelleyin.</p>
+            <hr>
+
+            <form action="/siparis/{{ order.order_id }}/duzenle" method="POST">
+                <input type="hidden" name="order_id" value="{{ order.order_id }}">
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">İş Emri No</label>
+                        <input type="text" name="is_emri_no" value="{{ order.is_emri_no or '' }}" class="form-control form-control-sm" placeholder="Örn: 88094">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Firma Sipariş No</label>
+                        <input type="text" name="firma_siparis_no" value="{{ order.firma_siparis_no or '' }}" class="form-control form-control-sm" placeholder="Örn: PO-992">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Müşteri Kodu</label>
+                        <input type="text" name="musteri_kodu" value="{{ order.musteri_kodu or '' }}" class="form-control form-control-sm" placeholder="Örn: BRM 12059">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Firma (Müşteri)</label>
+                        <input type="text" name="firma" value="{{ order.firma or order.customer_name or '' }}" class="form-control form-control-sm" placeholder="Örn: B*MED TEKNİK" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ürün Adı</label>
+                        <input type="text" name="urun" value="{{ order.urun or order.product_name or '' }}" class="form-control form-control-sm" placeholder="Örn: CONTA MEMBRAN BANT" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Miktar</label>
+                        <input type="number" name="quantity" value="{{ order.quantity }}" min="1" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Geriye Dönük Stok Eşleşmesi (Opsiyonel)</label>
+                        <select name="product_id" class="form-select form-select-sm">
+                            <option value="">-- Stok Seçin --</option>
+                            {% for p in products %}
+                            <option value="{{ p.id }}" {{ 'selected' if order.product_id == p.id else '' }}>{{ p.product_name }} ({{ p.karekod_no }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Sipariş Tarihi</label>
+                        <input type="date" name="siparis_tarihi" id="siparis_tarihi" value="{{ order.siparis_tarihi.strftime('%Y-%m-%d') if order.siparis_tarihi else (order.order_date.strftime('%Y-%m-%d') if order.order_date else '') }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Termin Tarihi</label>
+                        <input type="date" name="termin_tarihi" id="termin_tarihi" value="{{ order.termin_tarihi.strftime('%Y-%m-%d') if order.termin_tarihi else (order.required_date.strftime('%Y-%m-%d') if order.required_date else '') }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Koli Ölçüsü</label>
+                        <input type="text" name="koli_olcusu" value="{{ order.koli_olcusu or '' }}" class="form-control form-control-sm" placeholder="Örn: KL-20">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Koli Adeti</label>
+                        <input type="number" name="koli_adeti" value="{{ order.koli_adeti if order.koli_adeti is not none else '' }}" min="0" class="form-control form-control-sm">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Lot</label>
+                        <input type="text" name="lot" value="{{ order.lot or '' }}" class="form-control form-control-sm" placeholder="Örn: B1318">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Sevk Şekli</label>
+                        <input type="text" name="sevk_sekli" value="{{ order.sevk_sekli or '' }}" class="form-control form-control-sm" placeholder="Örn: Bur-Bant">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">İrsaliye No</label>
+                        <input type="text" name="irsaliye_no" value="{{ order.irsaliye_no or '' }}" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Fatura No</label>
+                        <input type="text" name="fatura_no" value="{{ order.fatura_no or '' }}" class="form-control form-control-sm">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-9">
+                        <label class="form-label fw-semibold">Açıklama</label>
+                        <input type="text" name="aciklama" value="{{ order.aciklama or '' }}" class="form-control form-control-sm" placeholder="Sipariş notları...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Durum</label>
+                        <select name="status" class="form-select form-select-sm" required>
+                            <option value="Üretime Başlanmamış" {{ 'selected' if order.status == 'Üretime Başlanmamış' else '' }}>Üretime Başlanmamış</option>
+                            <option value="Üretime Başlamış" {{ 'selected' if order.status == 'Üretime Başlamış' else '' }}>Üretime Başlamış</option>
+                            <option value="Üretimi Tamamlanmış" {{ 'selected' if order.status == 'Üretimi Tamamlanmış' else '' }}>Üretimi Tamamlanmış</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Reçete / Malzeme Bölümü -->
+                <div class="card p-3 mb-4 bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0 text-secondary"><i class="bi bi-list-task me-1"></i> Sipariş Reçetesi (Kullanılacak Malzemeler)</h6>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn-add-recipe-row">
+                            <i class="bi bi-plus-circle me-1"></i> Malzeme Ekle
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm align-middle bg-white mb-0" id="recipe-table">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Malzeme Kodu</th>
+                                    <th>Malzeme Adı (Stok)</th>
+                                    <th>En (mm)</th>
+                                    <th>Boy (mm)</th>
+                                    <th>Çıkan (Adet)</th>
+                                    <th>Gereken</th>
+                                    <th class="text-center" style="width: 50px;">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if order.recipes %}
+                                    {% for r in order.recipes %}
+                                    <tr>
+                                        <td><input type="text" name="recipe_material_code[]" value="{{ r.malzeme_kodu }}" class="form-control form-control-sm"></td>
+                                        <td><input type="text" name="recipe_material_name[]" value="{{ r.malzeme_adi }}" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_en[]" step="0.01" value="{{ r.en_mm if r.en_mm is not none else '' }}" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_boy[]" step="0.01" value="{{ r.boy_mm if r.boy_mm is not none else '' }}" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_cikan[]" value="{{ r.cikan_urun_adet if r.cikan_urun_adet is not none else '' }}" class="form-control form-control-sm"></td>
+                                        <td><input type="text" name="recipe_gereken[]" value="{{ r.gereken or '' }}" class="form-control form-control-sm" placeholder="Örn: 9,38(600x15.625)"></td>
+                                        <td class="text-center"><button type="button" class="btn btn-link text-danger btn-remove-row p-0"><i class="bi bi-trash"></i></button></td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td><input type="text" name="recipe_material_code[]" class="form-control form-control-sm"></td>
+                                        <td><input type="text" name="recipe_material_name[]" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_en[]" step="0.01" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_boy[]" step="0.01" class="form-control form-control-sm"></td>
+                                        <td><input type="number" name="recipe_cikan[]" class="form-control form-control-sm"></td>
+                                        <td><input type="text" name="recipe_gereken[]" class="form-control form-control-sm" placeholder="Örn: 9,38(600x15.625)"></td>
+                                        <td class="text-center"><button type="button" class="btn btn-link text-danger btn-remove-row p-0"><i class="bi bi-trash"></i></button></td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Değişiklikleri Kaydet</button>
+                    <a href="/siparisler/liste" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btnAddRow = document.getElementById("btn-add-recipe-row");
+        const recipeTableBody = document.querySelector("#recipe-table tbody");
+
+        btnAddRow.addEventListener("click", function () {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><input type="text" name="recipe_material_code[]" class="form-control form-control-sm"></td>
+                <td><input type="text" name="recipe_material_name[]" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_en[]" step="0.01" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_boy[]" step="0.01" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_cikan[]" class="form-control form-control-sm"></td>
+                <td><input type="text" name="recipe_gereken[]" class="form-control form-control-sm" placeholder="Örn: 9,38(600x15.625)"></td>
+                <td class="text-center"><button type="button" class="btn btn-link text-danger btn-remove-row p-0"><i class="bi bi-trash"></i></button></td>
+            `;
+            recipeTableBody.appendChild(tr);
+        });
+
+        recipeTableBody.addEventListener("click", function (e) {
+            if (e.target.closest(".btn-remove-row")) {
+                const tr = e.target.closest("tr");
+                if (recipeTableBody.querySelectorAll("tr").length > 1) {
+                    tr.remove();
+                } else {
+                    tr.querySelectorAll("input").forEach(input => input.value = "");
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

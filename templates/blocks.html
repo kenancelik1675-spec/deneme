@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}{{ warehouse.warehouse_name }} - Bloklar{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">
+            {{ warehouse.warehouse_name }} - Bloklar
+        </h3>
+        <span class="text-muted small">Bu depodaki tüm bloklar</span>
+    </div>
+    <a href="/depolar/liste" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Depolar Listesi</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">
+                        <a href="?sort_by=block_id&sort_order={{ 'desc' if sort_by == 'block_id' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>ID</span>
+                            {% if sort_by == 'block_id' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="?sort_by=block_name&sort_order={{ 'desc' if sort_by == 'block_name' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Blok Adı</span>
+                            {% if sort_by == 'block_name' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="?sort_by=shelf_count&sort_order={{ 'desc' if sort_by == 'shelf_count' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Raf Sayısı</span>
+                            {% if sort_by == 'shelf_count' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="?sort_by=floor_count&sort_order={{ 'desc' if sort_by == 'floor_count' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Kat Sayısı</span>
+                            {% if sort_by == 'floor_count' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="?sort_by=total_capacity&sort_order={{ 'desc' if sort_by == 'total_capacity' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Toplam Kapasite(Palet)</span>
+                            {% if sort_by == 'total_capacity' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>Depo Açıklaması</th>
+                    <th class="text-center" style="width: 120px; color: #495057;">Düzenle</th>
+                    <th class="text-center" style="width: 200px; color: #495057;">Bloktaki Ürünler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if blocks %}
+                    {% for block in blocks %}
+                        <tr>
+                            <td class="fw-bold">{{ block.block_id }}</td>
+                            <td>{{ block.block_name }}</td>
+                            <td>{{ block.shelf_count }}</td>
+                            <td>{{ block.floor_count }}</td>
+                            <td>{{ block.total_capacity }}</td>
+                            <td>{{ block.block_description or '-' }}</td>
+                            <td class="text-center">
+                                <a href="/blok/{{ block.block_id }}/duzenle" class="btn btn-outline-secondary btn-sm">
+                                    Düzelt
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/blok/{{ block.block_id }}/urunler" class="btn btn-primary btn-sm">
+                                    Bloktaki Ürün Listesi
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">Bu depoya ait blok bulunamadı.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

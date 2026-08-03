@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}Gelen Siparişler{% endblock %}
+
+{% block styles %}
+<style>
+    .row-not-started {
+        background-color: #fff3cd !important;
+    }
+    .row-started {
+        background-color: #cff4fc !important;
+    }
+    .row-completed {
+        background-color: #d1e7dd !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Gelen Sipariş Yönetimi</h3>
+        <span class="text-muted small">Müşterilerden gelen parça/ürün talepleri ve tedarik durumları</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/siparis/yeni" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Sipariş Ekle
+        </a>
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 shadow-sm border-0">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-funnel text-primary"></i> Arama & Filtreleme
+        </h6>
+        <button class="btn btn-link btn-sm text-decoration-none d-flex align-items-center gap-1 p-0 text-secondary fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters" aria-expanded="false" aria-controls="advancedFilters">
+            <i class="bi bi-gear-fill"></i> <span id="toggleText" style="font-size: 0.8rem;">Gelişmiş Filtreler Göster</span>
+        </button>
+    </div>
+    <form method="GET">
+        <input type="hidden" name="sort_by" value="{{ sort_by }}">
+        <input type="hidden" name="sort_order" value="{{ sort_order }}">
+        
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <label class="form-label small fw-semibold text-secondary">İş Emri No (Sipariş No)</label>
+                <input type="text" name="is_emri_no" value="{{ filters.is_emri_no }}" class="form-control form-control-sm" placeholder="Örn: 88094">
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <label class="form-label small fw-semibold text-secondary">Müşteri (Firma)</label>
+                <input type="text" name="firma" value="{{ filters.firma }}" class="form-control form-control-sm" placeholder="Müşteri adı...">
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <label class="form-label small fw-semibold text-secondary">Ürün</label>
+                <input type="text" name="urun" value="{{ filters.urun }}" class="form-control form-control-sm" placeholder="Ürün adı...">
+            </div>
+            <div class="col-lg-3 col-md-12 col-sm-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm flex-fill">
+                    <i class="bi bi-filter me-1"></i> Filtrele
+                </button>
+                <a href="/siparisler/liste" class="btn btn-outline-secondary btn-sm flex-fill">Temizle</a>
+            </div>
+        </div>
+        
+        <div class="collapse {{ 'show' if filters.firma_siparis_no or filters.status or filters.sevk_sekli or filters.lot or filters.irsaliye_no or filters.fatura_no else '' }}" id="advancedFilters">
+            <div class="row g-3 mt-1">
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Durum</label>
+                    <select name="status" class="form-select form-select-sm">
+                        <option value="">Tümü</option>
+                        <option value="Üretime Başlanmamış" {{ 'selected' if filters.status == 'Üretime Başlanmamış' else '' }}>Üretime Başlanmamış</option>
+                        <option value="Üretime Başlamış" {{ 'selected' if filters.status == 'Üretime Başlamış' else '' }}>Üretime Başlamış</option>
+                        <option value="Üretimi Tamamlanmış" {{ 'selected' if filters.status == 'Üretimi Tamamlanmış' else '' }}>Üretimi Tamamlanmış</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Firma Sipariş No</label>
+                    <input type="text" name="firma_siparis_no" value="{{ filters.firma_siparis_no }}" class="form-control form-control-sm" placeholder="Örn: PO-992">
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Sevk Şekli</label>
+                    <input type="text" name="sevk_sekli" value="{{ filters.sevk_sekli }}" class="form-control form-control-sm" placeholder="Örn: Bur-Bant">
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Lot</label>
+                    <input type="text" name="lot" value="{{ filters.lot }}" class="form-control form-control-sm" placeholder="Örn: B1318">
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">İrsaliye No</label>
+                    <input type="text" name="irsaliye_no" value="{{ filters.irsaliye_no }}" class="form-control form-control-sm" placeholder="İrsaliye no...">
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Fatura No</label>
+                    <input type="text" name="fatura_no" value="{{ filters.fatura_no }}" class="form-control form-control-sm" placeholder="Fatura no...">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3 mb-3">
+    <div class="d-flex align-items-center gap-4 flex-wrap small">
+        <strong>RENKLER:</strong>
+        <span class="d-flex align-items-center gap-1">
+            <span style="display:inline-block; width:20px; height:15px; background-color: #fff3cd; border: 1px solid #ffe69c; border-radius: 2px;"></span>
+            Üretime Başlanmamış Siparişler
+        </span>
+        <span class="d-flex align-items-center gap-1">
+            <span style="display:inline-block; width:20px; height:15px; background-color: #cff4fc; border: 1px solid #b6effb; border-radius: 2px;"></span>
+            Üretime Başlamış
+        </span>
+        <span class="d-flex align-items-center gap-1">
+            <span style="display:inline-block; width:20px; height:15px; background-color: #d1e7dd; border: 1px solid #badbcc; border-radius: 2px;"></span>
+            Üretimi Tamamlanmış
+        </span>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0" style="font-size: 0.825rem;">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>İş Emri No</th>
+                    <th>Müşteri Kodu</th>
+                    <th>Ürün</th>
+                    <th>Firma</th>
+                    <th>Miktar</th>
+                    <th>Termin Tarihi</th>
+                    <th>Koli Ölçüsü</th>
+                    <th>Koli Adeti</th>
+                    <th>Lot</th>
+                    <th>Sevk Şekli</th>
+                    <th>Açıklama</th>
+                    <th>Reçete</th>
+                    <th>Durum</th>
+                    <th class="text-center" style="width: 100px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if orders %}
+                {% for order in orders %}
+                {% set row_class = '' %}
+                {% if order.status_resolved == 'Üretime Başlanmamış' %}
+                    {% set row_class = 'row-not-started' %}
+                {% elif order.status_resolved == 'Üretime Başlamış' %}
+                    {% set row_class = 'row-started' %}
+                {% elif order.status_resolved == 'Üretimi Tamamlanmış' %}
+                    {% set row_class = 'row-completed' %}
+                {% endif %}
+                <tr class="{{ row_class }}">
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-bold">{{ order.is_emri_no or '-' }}</td>
+                    <td class="text-muted">{{ order.musteri_kodu or '-' }}</td>
+                    <td class="fw-semibold">{{ order.product_name or '-' }}</td>
+                    <td>{{ order.customer_name_resolved or '-' }}</td>
+                    <td class="fw-bold">{{ order.quantity }}</td>
+                    <td>{{ order.required_date_resolved.strftime('%d.%m.%Y') if order.required_date_resolved else '-' }}</td>
+                    <td>{{ order.koli_olcusu or '-' }}</td>
+                    <td>{{ order.koli_adeti or '-' }}</td>
+                    <td>{{ order.lot or '-' }}</td>
+                    <td>{{ order.sevk_sekli or '-' }}</td>
+                    <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ order.aciklama }}">{{ order.aciklama or '-' }}</td>
+                    <td>
+                        {% if order.recipes %}
+                        <table class="table table-sm table-bordered mb-0 bg-white" style="font-size: 0.725rem; min-width: 350px;">
+                            <thead>
+                                <tr class="bg-light" style="font-size: 0.675rem;">
+                                    <th>Kod</th>
+                                    <th>Stok</th>
+                                    <th>En(mm)</th>
+                                    <th>Boy(mm)</th>
+                                    <th>Çıkan</th>
+                                    <th>Gereken</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in order.recipes %}
+                                <tr>
+                                    <td>{{ r.malzeme_kodu }}</td>
+                                    <td>{{ r.malzeme_adi }}</td>
+                                    <td>{{ r.en_mm if r.en_mm is not none else '-' }}</td>
+                                    <td>{{ r.boy_mm if r.boy_mm is not none else '-' }}</td>
+                                    <td>{{ r.cikan_urun_adet if r.cikan_urun_adet is not none else '-' }}</td>
+                                    <td>{{ r.gereken or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <span class="text-muted small">-</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge bg-dark text-white" style="font-size: 0.725rem;">{{ order.status_resolved }}</span>
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1 justify-content-center">
+                            <a href="/siparis/{{ order.order_id }}/duzenle" class="btn btn-outline-secondary btn-sm p-1" style="font-size: 0.75rem;" title="Düzenle">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="POST" action="/siparis/{{ order.order_id }}/sil" onsubmit="return confirm('Bu siparişi silmek istediğinize emin misiniz?');" style="display:inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm p-1" style="font-size: 0.75rem;" title="Sil">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="15" class="text-center text-muted py-4">Kayıtlı sipariş bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const advFilters = document.getElementById("advancedFilters");
+        const toggleText = document.getElementById("toggleText");
+        if (advFilters && toggleText) {
+            advFilters.addEventListener("shown.bs.collapse", function() {
+                toggleText.textContent = "Gelişmiş Filtreleri Gizle";
+            });
+            advFilters.addEventListener("hidden.bs.collapse", function() {
+                toggleText.textContent = "Gelişmiş Filtreler Göster";
+            });
+            if (advFilters.classList.contains("show")) {
+                toggleText.textContent = "Gelişmiş Filtreleri Gizle";
+            }
+        }
+    });
+</script>
+{% endblock %}

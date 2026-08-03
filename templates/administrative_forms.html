@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}İdari Kontrol Formları{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Giriş / İdari Kontrol Formları</h3>
+        <span class="text-muted small">Tesis giriş-çıkış kontrol formları ve resmi idari kayıtlar</span>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFormModal">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Form Ekle
+        </button>
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>Form No</th>
+                    <th>Başlık / Form Adı</th>
+                    <th>İçerik Açıklaması</th>
+                    <th>Kaydeden Yetkili</th>
+                    <th>Kayıt Tarihi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if forms %}
+                {% for f in forms %}
+                <tr>
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-bold text-primary">{{ f.form_no }}</td>
+                    <td class="fw-semibold">{{ f.title }}</td>
+                    <td>{{ f.content or '-' }}</td>
+                    <td>{{ f.recorded_by or '-' }}</td>
+                    <td class="text-muted">{{ f.created_at.strftime('%d.%m.%Y %H:%M') if f.created_at else '-' }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">Kayıtlı idari form bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal: Yeni Form Ekle -->
+<div class="modal fade" id="addFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Yeni İdari Form Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Form Numarası (Benzersiz)</label>
+                        <input type="text" name="form_no" class="form-control" placeholder="Örn: FRM-2026-004" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Form Başlığı</label>
+                        <input type="text" name="title" class="form-control" placeholder="Örn: Ziyaretçi Giriş Formu" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">İçerik / Açıklama</label>
+                        <textarea name="content" class="form-control" rows="4" placeholder="Form detayları veya açıklama..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Kaydeden Sorumlu</label>
+                        <input type="text" name="recorded_by" class="form-control" placeholder="Örn: Ahmet Yılmaz">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

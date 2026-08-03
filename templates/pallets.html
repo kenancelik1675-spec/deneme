@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Palet Yönetimi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Palet Yönetimi</h3>
+        <span class="text-muted small">Depolarda bulunan taşıyıcı paletlerin takibi, yük miktarları ve konumları</span>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPalletModal">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Palet Tanımla
+        </button>
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>Palet No / Barkod</th>
+                    <th>Depo Bloğu</th>
+                    <th>Yüklü Ürün</th>
+                    <th>Yük Miktarı</th>
+                    <th>Durum</th>
+                    <th>Son Güncelleme</th>
+                    <th class="text-center" style="width: 100px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if pallets %}
+                {% for p in pallets %}
+                <tr>
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-bold text-dark">{{ p.pallet_no }}</td>
+                    <td class="fw-semibold text-primary"><i class="bi bi-geo-alt me-1"></i>{{ p.blok_adi }}</td>
+                    <td>{{ p.urun_adi or '-' }}</td>
+                    <td class="fw-bold">{{ p.quantity if p.urun_adi else '-' }}</td>
+                    <td>
+                        {% if p.status == 'Dolu' %}
+                        <span class="badge bg-danger">Dolu</span>
+                        {% elif p.status == 'Sevk Edildi' %}
+                        <span class="badge bg-secondary">Sevk Edildi</span>
+                        {% else %}
+                        <span class="badge bg-success">Boş</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted">{{ p.last_updated.strftime('%d.%m.%Y %H:%M') if p.last_updated else '-' }}</td>
+                    <td class="text-center">
+                        <form method="POST" action="/palet/{{ p.id }}/sil" onsubmit="return confirm('Bu paleti silmek istediğinize emin misiniz?');" style="display:inline;">
+                            <button type="submit" class="btn btn-outline-danger btn-sm p-1" style="font-size: 0.75rem;" title="Sil">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">Kayıtlı palet bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal: Yeni Palet Ekle -->
+<div class="modal fade" id="addPalletModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Yeni Palet Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Palet Barkod No</label>
+                        <input type="text" name="pallet_no" class="form-control" placeholder="Örn: PLT-88402" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Depo Bloğu</label>
+                        <select name="depo_blok_id" class="form-select" required>
+                            <option value="">Depo Bloğu Seçin...</option>
+                            {% for b in blocks %}
+                            <option value="{{ b.id }}">{{ b.blok_adi }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Yüklü Ürün (İsteğe Bağlı)</label>
+                        <select name="product_id" class="form-select">
+                            <option value="">Boş Palet (Ürün Yok)</option>
+                            {% for pr in products %}
+                            <option value="{{ pr.id }}">{{ pr.urun_adi }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Miktar</label>
+                        <input type="number" name="quantity" class="form-control" value="0" min="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Palet Durumu</label>
+                        <select name="status" class="form-select">
+                            <option value="Boş">Boş (Kullanıma Hazır)</option>
+                            <option value="Dolu">Dolu</option>
+                            <option value="Sevk Edildi">Sevk Edildi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

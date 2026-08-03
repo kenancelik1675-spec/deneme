@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Kalıp Listesi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Üretim Kalıp Listesi</h3>
+        <span class="text-muted small">Üretim hatlarında kullanılan kalıplar, depo konumları ve bakım durumları</span>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMoldModal">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Kalıp Ekle
+        </button>
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>Kalıp Kodu</th>
+                    <th>Kalıp Adı</th>
+                    <th>Konum (Raf/Blok)</th>
+                    <th>Durum</th>
+                    <th>Açıklama</th>
+                    <th>Oluşturma Tarihi</th>
+                    <th class="text-center" style="width: 150px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if molds %}
+                {% for m in molds %}
+                <tr>
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-bold text-dark">{{ m.mold_code }}</td>
+                    <td class="fw-semibold">{{ m.mold_name }}</td>
+                    <td>{{ m.location or '-' }}</td>
+                    <td>
+                        {% if m.status == 'Kullanıma Hazır' %}
+                        <span class="badge bg-success">Kullanıma Hazır</span>
+                        {% elif m.status == 'Bakımda' %}
+                        <span class="badge bg-warning text-dark">Bakımda</span>
+                        {% else %}
+                        <span class="badge bg-danger">Hurda</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ m.description or '-' }}</td>
+                    <td class="text-muted">{{ m.created_at.strftime('%d.%m.%Y') if m.created_at else '-' }}</td>
+                    <td>
+                        <div class="d-flex gap-1 justify-content-center">
+                            <!-- Durum Güncelleme Butonları -->
+                            <form method="POST" action="/kalip/{{ m.id }}/durum-guncelle" style="display:inline;">
+                                <select name="status" onchange="this.form.submit()" class="form-select form-select-sm" style="font-size:0.75rem; width:120px;">
+                                    <option value="Kullanıma Hazır" {{ 'selected' if m.status == 'Kullanıma Hazır' else '' }}>Kullanıma Hazır</option>
+                                    <option value="Bakımda" {{ 'selected' if m.status == 'Bakımda' else '' }}>Bakımda</option>
+                                    <option value="Hurda" {{ 'selected' if m.status == 'Hurda' else '' }}>Hurda</option>
+                                </select>
+                            </form>
+                            <form method="POST" action="/kalip/{{ m.id }}/sil" onsubmit="return confirm('Bu kalıbı silmek istediğinize emin misiniz?');" style="display:inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm p-1" style="font-size: 0.75rem;" title="Sil">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">Kayıtlı kalıp bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal: Yeni Kalıp Ekle -->
+<div class="modal fade" id="addMoldModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Yeni Kalıp Tanımla</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Kalıp Kodu (Benzersiz)</label>
+                        <input type="text" name="mold_code" class="form-control" placeholder="Örn: KLP-TC23-01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Kalıp Adı</label>
+                        <input type="text" name="mold_name" class="form-control" placeholder="Örn: Ford TC23 Taban Kalıbı" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Depo Konumu (Raf / Bölge)</label>
+                        <input type="text" name="location" class="form-control" placeholder="Örn: Bölge A - Raf 3">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Başlangıç Durumu</label>
+                        <select name="status" class="form-select">
+                            <option value="Kullanıma Hazır">Kullanıma Hazır</option>
+                            <option value="Bakımda">Bakımda</option>
+                            <option value="Hurda">Hurda</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Açıklama</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Kalıp detayları, kullanım ömrü, vb..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

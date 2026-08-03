@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Yeni Sipariş Ekle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Sipariş Ekle</h4>
+            <p class="text-muted small">Sisteme yeni bir gelen müşteri siparişi ve reçete detayları tanımlayın.</p>
+            <hr>
+
+            <form action="/siparis/yeni" method="POST">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">İş Emri No</label>
+                        <input type="text" name="is_emri_no" class="form-control form-control-sm" placeholder="Örn: 88094">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Firma Sipariş No</label>
+                        <input type="text" name="firma_siparis_no" class="form-control form-control-sm" placeholder="Örn: PO-992">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Müşteri Kodu</label>
+                        <input type="text" name="musteri_kodu" class="form-control form-control-sm" placeholder="Örn: BRM 12059">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Firma (Müşteri)</label>
+                        <input type="text" name="firma" class="form-control form-control-sm" placeholder="Örn: B*MED TEKNİK" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ürün Adı</label>
+                        <input type="text" name="urun" class="form-control form-control-sm" placeholder="Örn: CONTA MEMBRAN BANT" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Miktar</label>
+                        <input type="number" name="quantity" value="1" min="1" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Geriye Dönük Stok Eşleşmesi (Opsiyonel)</label>
+                        <select name="product_id" class="form-select form-select-sm">
+                            <option value="">-- Stok Seçin --</option>
+                            {% for p in products %}
+                            <option value="{{ p.id }}">{{ p.product_name }} ({{ p.karekod_no }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Sipariş Tarihi</label>
+                        <input type="date" name="siparis_tarihi" id="siparis_tarihi" value="{{ today }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Termin Tarihi</label>
+                        <input type="date" name="termin_tarihi" id="termin_tarihi" value="{{ next_week }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Koli Ölçüsü</label>
+                        <input type="text" name="koli_olcusu" class="form-control form-control-sm" placeholder="Örn: KL-20">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Koli Adeti</label>
+                        <input type="number" name="koli_adeti" min="0" class="form-control form-control-sm">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Lot</label>
+                        <input type="text" name="lot" class="form-control form-control-sm" placeholder="Örn: B1318">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Sevk Şekli</label>
+                        <input type="text" name="sevk_sekli" class="form-control form-control-sm" placeholder="Örn: Bur-Bant">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">İrsaliye No</label>
+                        <input type="text" name="irsaliye_no" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Fatura No</label>
+                        <input type="text" name="fatura_no" class="form-control form-control-sm">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-9">
+                        <label class="form-label fw-semibold">Açıklama</label>
+                        <input type="text" name="aciklama" class="form-control form-control-sm" placeholder="Sipariş notları...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Durum</label>
+                        <select name="status" class="form-select form-select-sm" required>
+                            <option value="Üretime Başlanmamış" selected>Üretime Başlanmamış</option>
+                            <option value="Üretime Başlamış">Üretime Başlamış</option>
+                            <option value="Üretimi Tamamlanmış">Üretimi Tamamlanmış</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card p-3 mb-4 bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0 text-secondary"><i class="bi bi-list-task me-1"></i> Sipariş Reçetesi (Kullanılacak Malzemeler)</h6>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn-add-recipe-row">
+                            <i class="bi bi-plus-circle me-1"></i> Malzeme Ekle
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm align-middle bg-white mb-0" id="recipe-table">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Malzeme Kodu</th>
+                                    <th>Malzeme Adı (Stok)</th>
+                                    <th>En (mm)</th>
+                                    <th>Boy (mm)</th>
+                                    <th>Çıkan (Adet)</th>
+                                    <th>Gereken</th>
+                                    <th class="text-center" style="width: 50px;">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="text" name="recipe_material_code[]" class="form-control form-control-sm"></td>
+                                    <td><input type="text" name="recipe_material_name[]" class="form-control form-control-sm"></td>
+                                    <td><input type="number" name="recipe_en[]" step="0.01" class="form-control form-control-sm"></td>
+                                    <td><input type="number" name="recipe_boy[]" step="0.01" class="form-control form-control-sm"></td>
+                                    <td><input type="number" name="recipe_cikan[]" class="form-control form-control-sm"></td>
+                                    <td><input type="text" name="recipe_gereken[]" class="form-control form-control-sm" placeholder="Örn: 9,38(600x15.625)"></td>
+                                    <td class="text-center"><button type="button" class="btn btn-link text-danger btn-remove-row p-0"><i class="bi bi-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Siparişi Kaydet</button>
+                    <a href="/siparisler/liste" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btnAddRow = document.getElementById("btn-add-recipe-row");
+        const recipeTableBody = document.querySelector("#recipe-table tbody");
+
+        btnAddRow.addEventListener("click", function () {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><input type="text" name="recipe_material_code[]" class="form-control form-control-sm"></td>
+                <td><input type="text" name="recipe_material_name[]" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_en[]" step="0.01" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_boy[]" step="0.01" class="form-control form-control-sm"></td>
+                <td><input type="number" name="recipe_cikan[]" class="form-control form-control-sm"></td>
+                <td><input type="text" name="recipe_gereken[]" class="form-control form-control-sm" placeholder="Örn: 9,38(600x15.625)"></td>
+                <td class="text-center"><button type="button" class="btn btn-link text-danger btn-remove-row p-0"><i class="bi bi-trash"></i></button></td>
+            `;
+            recipeTableBody.appendChild(tr);
+        });
+
+        recipeTableBody.addEventListener("click", function (e) {
+            if (e.target.closest(".btn-remove-row")) {
+                const tr = e.target.closest("tr");
+                if (recipeTableBody.querySelectorAll("tr").length > 1) {
+                    tr.remove();
+                } else {
+                    // Reset fields instead of delete if only one row remains
+                    tr.querySelectorAll("input").forEach(input => input.value = "");
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Blok Düzenle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-pencil-square me-2 text-primary"></i>Blok Düzenle</h4>
+            <p class="text-muted small">Blok ID: #{{ block.block_id }}</p>
+            <hr>
+
+            <form action="/blok/{{ block.block_id }}/guncelle" method="POST">
+                <input type="hidden" name="warehouse_id" value="{{ block.warehouse_id }}">
+
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Blok adı</label>
+                    <input type="text" name="block_name" value="{{ block.block_name}}" class="form-control" required>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Toplam Kapasite</label>
+                        <input type="number" name="total_capacity" value="{{ block.total_capacity }}"
+                            class="form-control" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label fw-semibold">Raf Sayısı</label>
+                            <input type="number" name="shelf_count" value="{{ block.shelf_count }}" class="form-control"
+                                required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label fw-semibold">Kat Sayısı</label>
+                            <input type="number" name="floor_count" value="{{ block.floor_count }}" class="form-control"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Depo Açıklaması</label>
+                        <input type="text" name="block_description" value="{{ block.block_description or '' }}"
+                            class="form-control" placeholder="Örn: PALET RAFI">
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1">Kaydet</button>
+                        <a href="/depo/{{ block.warehouse_id }}/bloklar" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

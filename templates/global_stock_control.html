@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Stok Durum Kontrolü{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Genel Stok Kontrolü (Stock)</h3>
+        <span class="text-muted small">Tüm depolardaki güncel stokların listesi, karekod arama ve filtreleme</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 border-0 shadow-sm">
+    <form method="GET">
+        <div class="row g-2">
+            <div class="col-md-10">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Ürün adı, karekod/etiket numarası, giriş no veya depo adresi ile ara...">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 py-2">Ara</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0" style="font-size: 0.825rem;">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>Karekod / Etiket No</th>
+                    <th>Ürün Adı</th>
+                    <th>Depo & Blok</th>
+                    <th>Giriş No</th>
+                    <th>Başlangıç Miktar</th>
+                    <th>Kalan Miktar</th>
+                    <th>Üretim Tarihi</th>
+                    <th>Depo Adresi</th>
+                    <th>Açıklama</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if stocks %}
+                {% for s in stocks %}
+                <tr>
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-bold text-dark"><i class="bi bi-qr-code text-secondary me-1"></i>{{ s.karekod_no }}</td>
+                    <td class="fw-semibold text-primary">{{ s.product_name }}</td>
+                    <td>
+                        <span class="fw-semibold">{{ s.warehouse_name }}</span><br>
+                        <span class="text-muted small">{{ s.block_name }}</span>
+                    </td>
+                    <td>{{ s.giris_no or '-' }}</td>
+                    <td>{{ s.urun_miktari }} {{ s.selected_unit or 'm²' }}</td>
+                    <td class="fw-bold {% if s.kalan_miktar <= 100 %}text-danger{% else %}text-success{% endif %}">
+                        {{ s.kalan_miktar }} {{ s.selected_unit or 'm²' }}
+                    </td>
+                    <td>{{ s.production_date or '-' }}</td>
+                    <td><span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1 text-secondary"></i>{{ s.depo_adres or '-' }}</span></td>
+                    <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ s.aciklama }}">{{ s.aciklama or '-' }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="10" class="text-center text-muted py-4">Arama kriterlerine uygun stok kaydı bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

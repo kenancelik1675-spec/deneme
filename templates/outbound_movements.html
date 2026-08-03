@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Sipariş Çıkış Hareketleri{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Sipariş & Sevkiyat Çıkış Hareketleri</h3>
+        <span class="text-muted small">Müşteri siparişleri kapsamında depodan çıkışı yapılmış tüm malzemelerin geçmişi</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/otomasyon" class="btn btn-outline-secondary">
+            <i class="bi bi-house-door me-1"></i> Panel
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr class="table-light text-secondary">
+                    <th style="width: 50px;">Sıra</th>
+                    <th>Ürün Adı</th>
+                    <th>Çıkış Yapılan Blok</th>
+                    <th>Miktar</th>
+                    <th>İşlem Türü</th>
+                    <th>İrsaliye / Form No</th>
+                    <th>İşlem Tarihi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if movements %}
+                {% for m in movements %}
+                <tr>
+                    <td class="text-center fw-semibold text-muted">{{ loop.index }}</td>
+                    <td class="fw-semibold text-dark">{{ m.urun_adi }}</td>
+                    <td><i class="bi bi-geo-alt me-1 text-secondary"></i>{{ m.blok_adi }}</td>
+                    <td class="fw-bold text-danger">-{{ m.miktar }}</td>
+                    <td>
+                        {% if m.hareket_turu == 'Siparis_Cikis' %}
+                        <span class="badge bg-primary">Sipariş Sevkiyatı</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Stok Çıkışı</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-bold text-primary">{{ m.form_no or '-' }}</td>
+                    <td class="text-muted">{{ m.islem_tarihi }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Kayıtlı sipariş çıkış hareketi bulunamadı.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

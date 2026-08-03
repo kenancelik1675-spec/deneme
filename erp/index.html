@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burbant | ERP Yönetim Portalı</title>
+    <meta name="description"
+        content="Burbant Akustik ve Otomotiv üretim tesisleri ERP yönetim portalı. Satış, üretim, finans, İK ve tüm departmanların merkezi kontrol paneli.">
+    <link rel="stylesheet" href="font-awesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (!localStorage.getItem("erp_user")) {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+
+<body>
+
+
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="spinner"></div>
+            <span class="preloader-text">BURBANT ERP</span>
+        </div>
+    </div>
+
+    <div class="app-container">
+
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+
+        <aside id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <img src="logo_bur.png" alt="Burbant Logo" style="height: 32px;">
+                    <span style="background: var(--brand-bordo-subtle); color: var(--brand-bordo); font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 10px; border: 1px solid var(--brand-bordo-glow);">v3.0</span>
+                </div>
+            </div>
+
+
+
+            <ul class="sidebar-menu">
+                <li class="menu-title">MODÜLLER</li>
+
+                <li class="menu-item active" data-section="dashboard">
+                    <a href="javascript:void(0);"><i class="fas fa-cubes menu-icon"></i><span>Dashboard</span></a>
+                </li>
+                <li class="menu-item" data-section="sales">
+                    <a href="javascript:void(0);"><i class="fas fa-cart-shopping menu-icon"></i><span>Satış & Sevkiyat</span></a>
+                </li>
+                <li class="menu-item" data-section="purchasing">
+                    <a href="javascript:void(0);"><i class="fas fa-truck-field menu-icon"></i><span>Satın Alma</span></a>
+                </li>
+                <li class="menu-item" data-section="warehouse">
+                    <a href="javascript:void(0);"><i class="fas fa-warehouse menu-icon"></i><span>Depo & Stok</span></a>
+                </li>
+                <li class="menu-item" data-section="production">
+                    <a href="javascript:void(0);"><i class="fas fa-industry menu-icon"></i><span>Üretim</span></a>
+                </li>
+                <li class="menu-item" data-section="finance">
+                    <a href="javascript:void(0);"><i class="fas fa-wallet menu-icon"></i><span>Finans & Muhasebe</span></a>
+                </li>
+                <li class="menu-item" data-section="hr">
+                    <a href="javascript:void(0);"><i class="fas fa-user-tie menu-icon"></i><span>İnsan Kaynakları</span></a>
+                </li>
+
+                <li class="menu-item" data-section="quality">
+                    <a href="javascript:void(0);"><i class="fas fa-clipboard-check menu-icon"></i><span>Kalite Kontrol</span></a>
+                </li>
+                <li class="menu-item" data-section="reports">
+                    <a href="javascript:void(0);"><i class="fas fa-chart-pie menu-icon"></i><span>Raporlama & Analitik</span></a>
+                </li>
+                <li class="menu-item" data-section="projects">
+                    <a href="javascript:void(0);"><i class="fas fa-list-check menu-icon"></i><span>Proje Yönetimi</span></a>
+                </li>
+
+                <!-- Bakım Modülü Submenu - Sadece Bakım Sorumlusu ve Yöneticiler görebilir -->
+                <li class="menu-item has-submenu" id="menu-item-maintenance" style="display: none;">
+                    <a href="javascript:void(0);" class="submenu-toggle" id="maintenance-submenu-toggle" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center;">
+                            <i class="fas fa-wrench menu-icon"></i><span>Bakım</span>
+                        </div>
+                        <i class="fas fa-chevron-down submenu-arrow" style="font-size: 10px; transition: transform 0.3s;"></i>
+                    </a>
+                    <ul class="sidebar-submenu-list" id="maintenance-sidebar-submenu" style="display: none; list-style: none; padding-left: 36px; margin: 4px 0;">
+                        <li class="submenu-item" data-section="maintenance-logs" style="margin: 3px 0;">
+                            <a href="javascript:void(0);" class="nav-target-link" data-section="maintenance-logs" style="font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; display: block; padding: 4px 0;">Bakımlar</a>
+                        </li>
+                        <li class="submenu-item" data-section="maintenance-machines" style="margin: 3px 0;">
+                            <a href="javascript:void(0);" class="nav-target-link" data-section="maintenance-machines" style="font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; display: block; padding: 4px 0;">Makineler</a>
+                        </li>
+                        <li class="submenu-item" data-section="maintenance-spare-parts" style="margin: 3px 0;">
+                            <a href="javascript:void(0);" class="nav-target-link" data-section="maintenance-spare-parts" style="font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; display: block; padding: 4px 0;">Yedek Parçalar</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-info">
+                    <i class="fas fa-circle-info"></i>
+                    <span>Burbant ERP v3.0</span>
+                </div>
+            </div>
+        </aside>
+
+
+        <div class="main-wrapper">
+
+
+            <header class="topbar">
+                <div class="topbar-left" style="display: flex; align-items: center; gap: 15px;">
+                    <button class="mobile-toggle" id="mobile-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                    <nav class="breadcrumb-nav">
+                        <span class="breadcrumb-item">Ana Sayfa</span>
+                        <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                        <span class="breadcrumb-item active" id="breadcrumb-current">Dashboard</span>
+                    </nav>
+                    <button type="button" class="btn btn-outline-secondary btn-sm ms-2" id="global-go-back-btn" onclick="window.goBackERP()" title="Bir Önceki Ekran / Sayfaya Geri Dön (Alt + Sol Yön)" style="border-radius: 6px; font-weight: 600; padding: 4px 12px; font-size: 13px; border: 1px solid rgba(255,255,255,0.2); color: inherit;">
+                        <i class="fas fa-arrow-left me-1"></i> Geri Git
+                    </button>
+
+                    <!-- Bakım Topbar Dropdown - Sadece Bakım Sorumlusu ve Yöneticiler görebilir -->
+                    <div class="maintenance-dropdown-container position-relative" id="maintenance-topbar-container" style="margin-left: 20px; display: none;">
+                        <button class="btn" id="maintenance-dropdown-btn" type="button" style="background-color: #2b3643; border: 1px solid #364150; color: #ffffff; font-weight: 700; font-size: 13px; padding: 6px 16px; border-radius: 4px; display: flex; align-items: center; gap: 8px;">
+                            Bakım <i class="fas fa-chevron-down" style="font-size: 10px; color: #e74c3c;"></i>
+                        </button>
+                        <div class="maintenance-dropdown-menu shadow-lg" id="maintenance-dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; min-width: 170px; background-color: #1f2837; border: 1px solid #2b3643; border-radius: 4px; z-index: 1100; margin-top: 2px; overflow: hidden; padding: 4px 0;">
+                            <a href="javascript:void(0);" class="nav-target-link dropdown-item-link" data-section="maintenance-logs" style="display: block; padding: 8px 18px; color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s;">Bakımlar</a>
+                            <a href="javascript:void(0);" class="nav-target-link dropdown-item-link" data-section="maintenance-machines" style="display: block; padding: 8px 18px; color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s;">Makineler</a>
+                            <a href="javascript:void(0);" class="nav-target-link dropdown-item-link" data-section="maintenance-spare-parts" style="display: block; padding: 8px 18px; color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s;">Yedek Parçalar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-actions">
+                        <button class="topbar-btn" id="notification-btn" title="Bildirimler">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">5</span>
+                        </button>
+                        <button class="topbar-btn" id="fullscreen-btn" title="Tam Ekran">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button class="topbar-btn" id="theme-settings-btn" title="Arayüz ve Görünüm Ayarları">
+                            <i class="fas fa-sliders-h"></i>
+                        </button>
+                    </div>
+                    <div class="topbar-divider"></div>
+                    <div class="profile-area" id="profile-dropdown-toggle">
+                        <div class="profile-info">
+                            <div class="profile-name" id="user-profile-name">Sevinç Aslanova</div>
+                            <div class="profile-role" id="user-profile-role">ERP Yöneticisi</div>
+                        </div>
+                        <div class="user-avatar" id="user-profile-avatar">SA</div>
+                    </div>
+                </div>
+            </header>
+
+
+            <div class="content-body">
+
+
+                <div id="section-dashboard" class="erp-section active">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2 id="welcome-message">Hoş geldin! 👋</h2>
+                            <p>Burbant üretim tesisleri genel durum raporu ve operasyonel özet.</p>
+                        </div>
+                        <div class="welcome-date">
+                            <i class="fas fa-calendar-days"></i>
+                            <span id="current-date"></span>
+                        </div>
+                    </div>
+
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-euro-sign"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aylık Toplam Ciro</span>
+                                <h3 class="stat-value" id="stat-ciro-val">₺248.500</h3>
+                                <span class="stat-change positive" id="stat-ciro-change"><i class="fas fa-arrow-trend-up"></i> +12.5% geçen aya göre</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-boxes-stacked"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Satılan Ürün Miktarı</span>
+                                <h3 class="stat-value" id="stat-miktar-val">3,400 m²</h3>
+                                <span class="stat-change positive" id="stat-miktar-change"><i class="fas fa-arrow-trend-up"></i> +8.2% sevkiyat tamamlandı</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">En Çok Satan Kategori</span>
+                                <h3 class="stat-value" style="font-size:16px;" id="stat-kategori-val">Thinsulate Akustik</h3>
+                                <span class="stat-change neutral" id="stat-kategori-change">Otomotiv OEM Grubu</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-fire"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">En Çok Satan Ürün</span>
+                                <h3 class="stat-value" style="font-size:16px;" id="stat-urun-val">Thinsulate TC2303</h3>
+                                <span class="stat-change neutral" id="stat-urun-change">Ford Projesi Siparişi</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-clipboard-list"></i> Son Üretim Siparişleri</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Ürün Adı</th>
+                                                <th>Miktar (m²)</th>
+                                                <th>Birim Fiyat</th>
+                                                <th>Tarih</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Thinsulate TC2303</strong></td>
+                                                <td>1,200</td>
+                                                <td>24 ₺</td>
+                                                <td>20.07.2026</td>
+                                                <td><span class="badge badge-success">Tamamlandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>AFTC SilverTape 1200</strong></td>
+                                                <td>450</td>
+                                                <td>14 ₺</td>
+                                                <td>19.07.2026</td>
+                                                <td><span class="badge badge-warning">Üretimde</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Thinsulate TF1500</strong></td>
+                                                <td>850</td>
+                                                <td>39 ₺</td>
+                                                <td>18.07.2026</td>
+                                                <td><span class="badge badge-success">Tamamlandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Burbant PE Köpük Bant</strong></td>
+                                                <td>1,000</td>
+                                                <td>4 ₺</td>
+                                                <td>18.07.2026</td>
+                                                <td><span class="badge badge-info">Sevkiyatta</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Akustik Yalıtım Keçesi</strong></td>
+                                                <td>600</td>
+                                                <td>18 ₺</td>
+                                                <td>17.07.2026</td>
+                                                <td><span class="badge badge-danger">Beklemede</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-area"></i> Aylık Üretim & Satış Trendi</h5>
+                                <div class="card-header-actions">
+                                    <button class="chip-btn" data-range="1W">1H</button>
+                                    <button class="chip-btn" data-range="1M">1A</button>
+                                    <button class="chip-btn" data-range="3M">3A</button>
+                                    <button class="chip-btn active" data-range="1Y">1Y</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="dashSalesTrendChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="content-grid mt-24">
+                        <div class="card" style="flex:1.4;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-users"></i> Aktif Fabrika Kadrosu</h5>
+                                <span class="header-badge">298 Personel</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Ad Soyad</th>
+                                                <th>Departman / Pozisyon</th>
+                                                <th>Giriş Tarihi</th>
+                                                <th>Maaş</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-blue">PA</div><strong>Parviz
+                                                            Aslanov</strong>
+                                                    </div>
+                                                </td>
+                                                <td>Ar-Ge Mühendisi</td>
+                                                <td>20.11.2023</td>
+                                                <td>1,700 ₺</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-green">SA</div><strong>Sevinç
+                                                            Aslanova</strong>
+                                                    </div>
+                                                </td>
+                                                <td>ERP Yöneticisi</td>
+                                                <td>19.02.2023</td>
+                                                <td>1,200 ₺</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-purple">CA</div><strong>Ceyhun
+                                                            Aslanov</strong>
+                                                    </div>
+                                                </td>
+                                                <td>Yazılım Geliştirici</td>
+                                                <td>18.05.2024</td>
+                                                <td>3,999 ₺</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-orange">AM</div><strong>Ayla
+                                                            Mammedova</strong>
+                                                    </div>
+                                                </td>
+                                                <td>Kalite Güvence</td>
+                                                <td>18.07.2024</td>
+                                                <td>1,400 ₺</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-blue">OH</div><strong>Orxan
+                                                            Hüseynov</strong>
+                                                    </div>
+                                                </td>
+                                                <td>Muhasebeci</td>
+                                                <td>17.09.2022</td>
+                                                <td>2,000 ₺</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.6;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-pie"></i> Departman Dağılımı</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container-sm"><canvas id="dashHrDonutChart"></canvas></div>
+                                <div class="donut-labels">
+                                    <div class="label-item"><span class="dot bg-blue"></span> Üretim Hatları
+                                        <strong>186</strong>
+                                    </div>
+                                    <div class="label-item"><span class="dot bg-green"></span> Mühendislik & Ar-Ge
+                                        <strong>75</strong>
+                                    </div>
+                                    <div class="label-item"><span class="dot bg-orange"></span> İdari & Diğer
+                                        <strong>37</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="section-sales" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-cart-shopping"></i> Satış & Sevkiyat Yönetimi</h2>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Yeni Sipariş</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-file-invoice"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Toplam Sipariş</span>
+                                <h3 class="stat-value" id="sales-stat-total">0</h3>
+                                <span class="stat-change positive" id="sales-stat-total-change"><i class="fas fa-arrow-trend-up"></i> +0 bu ay</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-truck"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Sevkiyat Tamamlanan</span>
+                                <h3 class="stat-value" id="sales-stat-shipped">0</h3>
+                                <span class="stat-change positive" id="sales-stat-shipped-change"><i class="fas fa-check-circle"></i> %0 oran</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-clock"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Bekleyen Sevkiyat</span>
+                                <h3 class="stat-value" id="sales-stat-pending">0</h3>
+                                <span class="stat-change negative" id="sales-stat-pending-change"><i class="fas fa-exclamation-triangle"></i> 0 acil</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-undo"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">İade / Ret</span>
+                                <h3 class="stat-value" id="sales-stat-returns">0</h3>
+                                <span class="stat-change neutral" id="sales-stat-returns-change">%0 iade oranı</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-list-ol"></i> Sipariş Listesi</h5>
+                                <div class="card-header-actions">
+                                    <select class="filter-select">
+                                        <option>Tümü</option>
+                                        <option>Aktif</option>
+                                        <option>Tamamlandı</option>
+                                        <option>Beklemede</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sipariş No</th>
+                                                <th>Müşteri</th>
+                                                <th>Ürün</th>
+                                                <th>Miktar</th>
+                                                <th>Tutar</th>
+                                                <th>Sevkiyat</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0142</strong></td>
+                                                <td>Ford Otosan</td>
+                                                <td>TC2303</td>
+                                                <td>1,200 m²</td>
+                                                <td>₺28,800</td>
+                                                <td>22.07.2026</td>
+                                                <td><span class="badge badge-warning">Hazırlanıyor</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0141</strong></td>
+                                                <td>TOGG</td>
+                                                <td>TF1500</td>
+                                                <td>850 m²</td>
+                                                <td>₺33,150</td>
+                                                <td>20.07.2026</td>
+                                                <td><span class="badge badge-info">Sevkiyatta</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0140</strong></td>
+                                                <td>Hyundai Assan</td>
+                                                <td>SilverTape</td>
+                                                <td>450 m²</td>
+                                                <td>₺6,300</td>
+                                                <td>19.07.2026</td>
+                                                <td><span class="badge badge-success">Teslim Edildi</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0139</strong></td>
+                                                <td>Mercedes Türk</td>
+                                                <td>PE Köpük</td>
+                                                <td>2,000 m²</td>
+                                                <td>₺8,000</td>
+                                                <td>18.07.2026</td>
+                                                <td><span class="badge badge-success">Teslim Edildi</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0138</strong></td>
+                                                <td>Renault MAİS</td>
+                                                <td>Keçe Yalıtım</td>
+                                                <td>600 m²</td>
+                                                <td>₺10,800</td>
+                                                <td>17.07.2026</td>
+                                                <td><span class="badge badge-danger">İptal</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SIP-2026-0137</strong></td>
+                                                <td>Karsan Otomotiv</td>
+                                                <td>TC2303</td>
+                                                <td>900 m²</td>
+                                                <td>₺21,600</td>
+                                                <td>15.07.2026</td>
+                                                <td><span class="badge badge-success">Teslim Edildi</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-bar"></i> Aylık Satış</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="salesBarChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div id="section-purchasing" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-truck-field"></i> Satın Alma Yönetimi</h2>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Yeni Talep</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-file-circle-plus"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Toplam Satın Alma Talebi</span>
+                                <h3 class="stat-value">42</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +4 bu hafta</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-clock"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Onay Bekleyen</span>
+                                <h3 class="stat-value">6</h3>
+                                <span class="stat-change neutral">Toplam ₺185.000</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-circle-check"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Onaylanan / Tamamlanan</span>
+                                <h3 class="stat-value">36</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> ₺1.2M bütçe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-list"></i> Satın Alma Talepleri</h5>
+                                <div class="card-header-actions">
+                                    <select class="filter-select">
+                                        <option value="">Durum (Tümü)</option>
+                                        <option value="Onay Bekliyor">Onay Bekliyor</option>
+                                        <option value="Onaylandı">Onaylandı</option>
+                                        <option value="Reddedildi">Reddedildi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Talep No</th>
+                                                <th>Tedarikçi</th>
+                                                <th>Malzeme</th>
+                                                <th>Miktar</th>
+                                                <th>Tutar</th>
+                                                <th>Tarih</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>#SAT-0091</strong></td>
+                                                <td>3M Türkiye</td>
+                                                <td>Thinsulate TC2303 Hammadde</td>
+                                                <td>2,000 m²</td>
+                                                <td>₺85.000</td>
+                                                <td>10.07.2026</td>
+                                                <td><span class="badge badge-warning">Onay Bekliyor</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SAT-0090</strong></td>
+                                                <td>BASF Kimya</td>
+                                                <td>PE Formülasyon Katkısı</td>
+                                                <td>500 kg</td>
+                                                <td>₺35.000</td>
+                                                <td>08.07.2026</td>
+                                                <td><span class="badge badge-success">Onaylandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SAT-0089</strong></td>
+                                                <td>Kordsa Global</td>
+                                                <td>Akustik Keçe Taşıyıcı Elyaf</td>
+                                                <td>1,500 kg</td>
+                                                <td>₺110.000</td>
+                                                <td>05.07.2026</td>
+                                                <td><span class="badge badge-success">Onaylandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#SAT-0088</strong></td>
+                                                <td>Dow Chemical</td>
+                                                <td>Akrilik Yapıştırıcı Kimyasal</td>
+                                                <td>200 lt</td>
+                                                <td>₺65.000</td>
+                                                <td>01.07.2026</td>
+                                                <td><span class="badge badge-danger">Reddedildi</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-pie"></i> Tedarikçi Dağılımı</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="purchasingPieChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="section-warehouse" class="erp-section" style="width: 100%; height: calc(100vh - 170px); min-height: 650px;">
+                    <iframe src="/otomasyon" style="width: 100%; height: 100%; border: none; border-radius: var(--border-radius); box-shadow: var(--card-shadow);" id="depo-iframe"></iframe>
+                </div>
+
+
+                <div id="section-production" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-industry"></i> Üretim Planlama & Yönetim</h2>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Yeni İş Emri</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-gears"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aktif İş Emri</span>
+                                <h3 class="stat-value">12</h3>
+                                <span class="stat-change neutral">3 hat çalışıyor</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-gauge-high"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Kapasite Kullanımı</span>
+                                <h3 class="stat-value">%78</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> Optimum</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Tamamlanan (Ay)</span>
+                                <h3 class="stat-value">47</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +12%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-danger"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Duruş Saati</span>
+                                <h3 class="stat-value">4.2 sa</h3>
+                                <span class="stat-change negative"><i class="fas fa-arrow-trend-down"></i> Bakım
+                                    kayıpları</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-list-check"></i> İş Emirleri</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>İş Emri No</th>
+                                                <th>Ürün</th>
+                                                <th>Hat</th>
+                                                <th>Miktar</th>
+                                                <th>Başlangıç</th>
+                                                <th>İlerleme</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>#IE-0312</strong></td>
+                                                <td>Thinsulate TC2303</td>
+                                                <td>Hat-1</td>
+                                                <td>1,200 m²</td>
+                                                <td>18.07.2026</td>
+                                                <td>
+                                                    <div class="progress-bar-wrap">
+                                                        <div class="progress-bar-fill" style="width:85%">85%</div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-warning">Üretimde</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#IE-0311</strong></td>
+                                                <td>SilverTape 1200</td>
+                                                <td>Hat-2</td>
+                                                <td>450 m²</td>
+                                                <td>17.07.2026</td>
+                                                <td>
+                                                    <div class="progress-bar-wrap">
+                                                        <div class="progress-bar-fill" style="width:100%">100%</div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-success">Tamamlandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#IE-0310</strong></td>
+                                                <td>PE Köpük Bant</td>
+                                                <td>Hat-3</td>
+                                                <td>1,000 m²</td>
+                                                <td>16.07.2026</td>
+                                                <td>
+                                                    <div class="progress-bar-wrap">
+                                                        <div class="progress-bar-fill bg-orange" style="width:45%">45%
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-warning">Üretimde</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#IE-0309</strong></td>
+                                                <td>Akustik Keçe</td>
+                                                <td>Hat-1</td>
+                                                <td>600 m²</td>
+                                                <td>15.07.2026</td>
+                                                <td>
+                                                    <div class="progress-bar-wrap">
+                                                        <div class="progress-bar-fill bg-danger" style="width:15%">15%
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-danger">Malzeme Bekleniyor</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line"></i> Hat Kapasite</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="productionCapacityChart"></canvas></div>
+                                <div class="production-lines-list">
+                                    <div class="prod-line-item">
+                                        <span class="prod-line-name">Hat-1 (Thinsulate)</span>
+                                        <div class="progress-bar-wrap sm">
+                                            <div class="progress-bar-fill" style="width:85%"></div>
+                                        </div>
+                                        <span class="prod-line-pct">85%</span>
+                                    </div>
+                                    <div class="prod-line-item">
+                                        <span class="prod-line-name">Hat-2 (Bant/Tape)</span>
+                                        <div class="progress-bar-wrap sm">
+                                            <div class="progress-bar-fill bg-green" style="width:62%"></div>
+                                        </div>
+                                        <span class="prod-line-pct">62%</span>
+                                    </div>
+                                    <div class="prod-line-item">
+                                        <span class="prod-line-name">Hat-3 (Köpük)</span>
+                                        <div class="progress-bar-wrap sm">
+                                            <div class="progress-bar-fill bg-orange" style="width:91%"></div>
+                                        </div>
+                                        <span class="prod-line-pct">91%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+
+
+                <div id="section-finance" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-wallet"></i> Finans & Muhasebe</h2>
+                        <button class="btn-primary"><i class="fas fa-file-invoice-dollar"></i> Yeni Fatura</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-arrow-down"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aylık Gelir</span>
+                                <h3 class="stat-value">₺384,500</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +14.2%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-bordo"><i class="fas fa-arrow-up"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aylık Gider</span>
+                                <h3 class="stat-value">₺156,000</h3>
+                                <span class="stat-change negative"><i class="fas fa-arrow-trend-up"></i> +8.1%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-scale-balanced"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Net Kar Oranı</span>
+                                <h3 class="stat-value">59.4%</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +2.3% geçen ay</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-list"></i> Son Faturalar</h5>
+                                <div class="card-header-actions">
+                                    <select class="filter-select">
+                                        <option value="">Tür (Tümü)</option>
+                                        <option value="Satış">Satış Faturası</option>
+                                        <option value="Alış">Alış Faturası</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fatura No</th>
+                                                <th>Cari Hesap</th>
+                                                <th>Tür</th>
+                                                <th>Tutar</th>
+                                                <th>Vade</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>#FAT-2026-0041</strong></td>
+                                                <td>Ford Otosan A.Ş.</td>
+                                                <td>Satış Faturası</td>
+                                                <td>₺125.000</td>
+                                                <td>30.08.2026</td>
+                                                <td><span class="badge badge-warning">Ödenmedi</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#FAT-2026-0040</strong></td>
+                                                <td>3M Türkiye</td>
+                                                <td>Alış Faturası</td>
+                                                <td>₺45.000</td>
+                                                <td>15.08.2026</td>
+                                                <td><span class="badge badge-success">Ödendi</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#FAT-2026-0039</strong></td>
+                                                <td>TOGG A.Ş.</td>
+                                                <td>Satış Faturası</td>
+                                                <td>₺88.000</td>
+                                                <td>10.08.2026</td>
+                                                <td><span class="badge badge-success">Ödendi</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:1;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line"></i> Aylık Gelir/Gider Trendi</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="financeLineChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="section-hr" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-user-tie"></i> İnsan Kaynakları</h2>
+                        <button class="btn-primary"><i class="fas fa-user-plus"></i> Yeni Personel</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-users"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Toplam Personel</span>
+                                <h3 class="stat-value">298</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +5 yeni işe
+                                    alım</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-user-check"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aktif Çalışan</span>
+                                <h3 class="stat-value">284</h3>
+                                <span class="stat-change neutral">%95.3 aktiflik</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-umbrella-beach"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">İzinli Personel</span>
+                                <h3 class="stat-value">14</h3>
+                                <span class="stat-change neutral">Yıllık / mazeret</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aylık Bordro</span>
+                                <h3 class="stat-value">₺124,600</h3>
+                                <span class="stat-change neutral">Brüt maaş toplamı</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-id-card"></i> Personel Listesi</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Personel</th>
+                                                <th>TC / İletişim</th>
+                                                <th>Adres</th>
+                                                <th>Departman</th>
+                                                <th>Pozisyon</th>
+                                                <th>Giriş Tarihi</th>
+                                                <th>Maaş</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-blue">PA</div>
+                                                        <div>
+                                                            <strong>Parviz Aslanov</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">parviz@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 12345678901<br>
+                                                        <strong>Tel:</strong> +90 532 111 2233
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Nilüfer, Bursa</td>
+                                                <td>Ar-Ge</td>
+                                                <td>Ar-Ge Mühendisi</td>
+                                                <td>20.11.2023</td>
+                                                <td>₺55,000</td>
+                                                <td><span class="badge badge-success">Aktif</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-green">SA</div>
+                                                        <div>
+                                                            <strong>Sevinç Aslanova</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">sevinc@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 23456789012<br>
+                                                        <strong>Tel:</strong> +90 532 222 3344
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Osmangazi, Bursa</td>
+                                                <td>BT</td>
+                                                <td>ERP Yöneticisi</td>
+                                                <td>19.02.2023</td>
+                                                <td>₺75,000</td>
+                                                <td><span class="badge badge-success">Aktif</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-purple">CA</div>
+                                                        <div>
+                                                            <strong>Ceyhun Aslanov</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">ceyhun@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 34567890123<br>
+                                                        <strong>Tel:</strong> +90 532 333 4455
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Yıldırım, Bursa</td>
+                                                <td>BT</td>
+                                                <td>Yazılım Geliştirici</td>
+                                                <td>18.05.2024</td>
+                                                <td>₺60,000</td>
+                                                <td><span class="badge badge-success">Aktif</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-orange">AM</div>
+                                                        <div>
+                                                            <strong>Ayla Mammedova</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">ayla@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 45678901234<br>
+                                                        <strong>Tel:</strong> +90 532 444 5566
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Görükle, Bursa</td>
+                                                <td>Kalite</td>
+                                                <td>Kalite Güvence Uzmanı</td>
+                                                <td>18.07.2024</td>
+                                                <td>₺48,000</td>
+                                                <td><span class="badge badge-warning">İzinli</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-blue">OH</div>
+                                                        <div>
+                                                            <strong>Orxan Hüseynov</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">orxan@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 56789012345<br>
+                                                        <strong>Tel:</strong> +90 532 555 6677
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Balkat, Bursa</td>
+                                                <td>Finans</td>
+                                                <td>Muhasebeci</td>
+                                                <td>17.09.2022</td>
+                                                <td>₺45,000</td>
+                                                <td><span class="badge badge-success">Aktif</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="avatar-sm bg-green">EK</div>
+                                                        <div>
+                                                            <strong>Elif Kaya</strong>
+                                                            <span style="display:block; font-size:11px; color:var(--text-muted);">elif@burbant.com</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div style="font-size: 11px;">
+                                                        <strong>TC:</strong> 67890123456<br>
+                                                        <strong>Tel:</strong> +90 532 666 7788
+                                                    </div>
+                                                </td>
+                                                <td style="font-size: 11px;">Kestel, Bursa</td>
+                                                <td>Üretim</td>
+                                                <td>Üretim Şefi</td>
+                                                <td>01.03.2021</td>
+                                                <td>₺50,000</td>
+                                                <td><span class="badge badge-success">Aktif</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.5;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-pie"></i> Departman Dağılımı</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="hrDeptChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="section-quality" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-clipboard-check"></i> Kalite Kontrol & Güvence</h2>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Yeni Denetim</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-award"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Genel Kalite Skoru</span>
+                                <h3 class="stat-value">97.8%</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-up"></i> +0.5% geçen aya göre</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-bordo"><i class="fas fa-circle-exclamation"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Açık NCR Kaydı</span>
+                                <h3 class="stat-value">3</h3>
+                                <span class="stat-change negative"><i class="fas fa-arrow-trend-up"></i> 1 kritik atandı</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-percent"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Fire Oranı</span>
+                                <h3 class="stat-value">0.42%</h3>
+                                <span class="stat-change positive"><i class="fas fa-arrow-trend-down"></i> -0.05% iyileşme</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1.2;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-triangle-exclamation"></i> Uygunsuzluk Raporları (NCR)</h5>
+                                <div class="card-header-actions">
+                                    <select class="filter-select">
+                                        <option value="">Seviye (Tümü)</option>
+                                        <option value="Kritik">Kritik</option>
+                                        <option value="Majör">Majör</option>
+                                        <option value="Minör">Minör</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>NCR No</th>
+                                                <th>Ürün / Hat</th>
+                                                <th>Hata Tanımı</th>
+                                                <th>Seviye</th>
+                                                <th>Atanan</th>
+                                                <th>Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>#NCR-047</strong></td>
+                                                <td>TC2303 / Hat-1</td>
+                                                <td>Kalınlık tolerans dışı (+0.8mm)</td>
+                                                <td><span class="badge badge-danger">Kritik</span></td>
+                                                <td>Ayla Mammedova</td>
+                                                <td><span class="badge badge-warning">Açık</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#NCR-046</strong></td>
+                                                <td>PE Köpük / Hat-3</td>
+                                                <td>Rulo sarım gerginlik hatası</td>
+                                                <td><span class="badge badge-warning">Majör</span></td>
+                                                <td>Elif Kaya</td>
+                                                <td><span class="badge badge-success">Kapatıldı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>#NCR-045</strong></td>
+                                                <td>SilverTape / Hat-2</td>
+                                                <td>Koruyucu film kayması</td>
+                                                <td><span class="badge badge-info">Minör</span></td>
+                                                <td>Parviz Aslanov</td>
+                                                <td><span class="badge badge-success">Kapatıldı</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:0.8;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line"></i> Kalite Kabul Oranı Trendi</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container"><canvas id="qualityTrendChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div id="section-reports" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-chart-pie"></i> Raporlama ve Sistem Analitiği</h2>
+                        <button class="btn-primary"><i class="fas fa-file-export"></i> Rapor Oluştur</button>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card" style="flex:1;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-radar"></i> Departman Performans Analitiği</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="height:320px;"><canvas id="reportsRadarChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="card" style="flex:1;">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line"></i> Üretim & Satış Karşılaştırma (KPI)</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="height:320px;"><canvas id="reportsKpiChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="section-projects" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-list-check"></i> Proje Takip & Kanban Panosu</h2>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Yeni Proje</button>
+                    </div>
+
+                    <div class="stats-grid" style="margin-bottom:20px;">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-spinner"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Aktif Proje Görevi</span>
+                                <h3 class="stat-value">12</h3>
+                                <span class="stat-change positive">7 geliştirici atandı</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Yaklaşan Teslim (Bu Hafta)</span>
+                                <h3 class="stat-value">3</h3>
+                                <span class="stat-change negative">Son tarihler kritik</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-tasks"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Toplam Görev</span>
+                                <h3 class="stat-value">186</h3>
+                                <span class="stat-change neutral">142 tamamlandı</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="kanban-board">
+                        <div class="kanban-column">
+                            <div class="kanban-column-header bg-blue-subtle">
+                                <h6><i class="fas fa-inbox"></i> Yapılacak</h6>
+                                <span class="kanban-count">4</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-red">Yüksek</span>
+                                    <h6>Ford TC2303 Üretim Hattı Optimizasyonu</h6>
+                                    <p>Üretim hattı verimlilik artışı çalışması</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-blue">PA</div><span>22.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-yellow">Orta</span>
+                                    <h6>ERP Modül Entegrasyon Testi</h6>
+                                    <p>Tüm modüllerin çapraz veri doğrulaması</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-green">SA</div><span>25.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-blue">Düşük</span>
+                                    <h6>Yeni Tedarikçi Değerlendirmesi</h6>
+                                    <p>Alternatif PE granül tedarikçisi araştırma</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-orange">OH</div><span>30.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-yellow">Orta</span>
+                                    <h6>ISO 14001 Çevre Denetimi Hazırlık</h6>
+                                    <p>Eylül denetimi için doküman hazırlığı</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-purple">AM</div><span>15.08.2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kanban-column">
+                            <div class="kanban-column-header bg-orange-subtle">
+                                <h6><i class="fas fa-spinner"></i> Devam Eden</h6>
+                                <span class="kanban-count">3</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-red">Yüksek</span>
+                                    <h6>TOGG Akustik Panel Projesi</h6>
+                                    <p>Yeni nesil elektrikli araç yalıtım paneli</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-blue">PA</div><span>20.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-yellow">Orta</span>
+                                    <h6>Depo Barkod Sistemi Kurulumu</h6>
+                                    <p>Tüm depo alanlarına barkod okuyucu</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-purple">CA</div><span>28.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card">
+                                    <span class="kanban-tag tag-red">Yüksek</span>
+                                    <h6>Yeni Üretim Hattı (Hat-4) Kurulumu</h6>
+                                    <p>Kapasite artışı için 4. hat montajı</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-green">EK</div><span>01.09.2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kanban-column">
+                            <div class="kanban-column-header bg-green-subtle">
+                                <h6><i class="fas fa-circle-check"></i> Tamamlandı</h6>
+                                <span class="kanban-count">3</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card completed">
+                                    <span class="kanban-tag tag-green">Bitti</span>
+                                    <h6>ERP Sistem Altyapısı</h6>
+                                    <p>Temel modül geliştirmesi tamamlandı</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-green">SA</div><span>10.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card completed">
+                                    <span class="kanban-tag tag-green">Bitti</span>
+                                    <h6>Mercedes Türk Sertifikasyon</h6>
+                                    <p>OEM tedarikçi onayı alındı</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-orange">AM</div><span>05.07.2026</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card completed">
+                                    <span class="kanban-tag tag-green">Bitti</span>
+                                    <h6>Hammadde Depo Reorganizasyonu</h6>
+                                    <p>B-2 deposu yeniden düzenlendi</p>
+                                    <div class="kanban-footer">
+                                        <div class="avatar-sm bg-blue">EK</div><span>01.07.2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ========================================================================= -->
+                <!--  BAKIM YÖNETİMİ MODÜLÜ - 1. BAKIMLAR (ARIZA BİLDİRİMLERİ) -->
+                <!-- ========================================================================= -->
+                <!-- ========================================================================= -->
+                <!--  BAKIM YÖNETİMİ MODÜLÜ - 1. BAKIMLAR (ARIZA BİLDİRİMLERİ) -->
+                <!-- ========================================================================= -->
+                <div id="section-maintenance-logs" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-wrench"></i> Arıza & Bakım Yönetimi</h2>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button class="btn-primary" id="btn-add-maintenance-log">
+                                <i class="fas fa-plus"></i> Yeni Arıza / Bakım Ekle
+                            </button>
+                            <div class="search-box-container" style="position: relative;">
+                                <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px;"></i>
+                                <input type="text" id="maintenance-logs-search" class="filter-select" placeholder="Arıza, makine veya personel ara..." style="padding-left: 32px; width: 240px; border-radius: 20px; font-size: 12px; border: 1px solid var(--cream-border); background: var(--bg-card);">
+                            </div>
+                            <button class="btn-sm" id="btn-mail-notify" title="E-posta Bildirimi Gönder">
+                                <i class="fas fa-envelope"></i>
+                            </button>
+                            <button class="btn-sm fw-bold" id="btn-back-from-logs">
+                                <i class="fas fa-arrow-left"></i> Geri
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-clipboard-list"></i> Bakım Ve Arıza Bildirim Listesi</h5>
+                                <span class="header-badge" id="maint-log-count-badge">Canlı Bakım Verisi</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table" id="maintenance-logs-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" style="width: 45px;">Sıra</th>
+                                                <th>Arıza Bildiren</th>
+                                                <th>Makine Kodu</th>
+                                                <th>Makine Adı</th>
+                                                <th>Departman</th>
+                                                <th>Bakım Türü</th>
+                                                <th>Bildirim Tarihi</th>
+                                                <th>Arıza Açıklaması</th>
+                                                <th>Yapılan İşlem</th>
+                                                <th class="text-center" style="width: 90px;">Düzelt</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="maintenance-logs-tbody">
+                                            <!-- Dynamic rows loaded via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!--  BAKIM YÖNETİMİ MODÜLÜ - 2. MAKİNELER -->
+                <!-- ========================================================================= -->
+                <div id="section-maintenance-machines" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-microchip"></i> Makineler Envanteri</h2>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button class="btn-primary" id="btn-add-machine">
+                                <i class="fas fa-plus"></i> Yeni Makine Ekle
+                            </button>
+                            <button class="btn-sm" id="btn-export-machines-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                            <button class="btn-sm" id="btn-export-machines-pdf">
+                                <i class="fas fa-print"></i> PDF / Yazdır
+                            </button>
+                            <div class="search-box-container" style="position: relative;">
+                                <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px;"></i>
+                                <input type="text" id="machines-search" class="filter-select" placeholder="Tablo içinde anlık ara..." style="padding-left: 32px; width: 240px; border-radius: 20px; font-size: 12px; border: 1px solid var(--cream-border); background: var(--bg-card);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-server"></i> Üretim Ve Tesis Makineleri</h5>
+                                <span class="header-badge">Makine Parkuru</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table" id="machines-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" style="width: 50px;">S.No</th>
+                                                <th>Makine Kodu</th>
+                                                <th>Makine Adı</th>
+                                                <th>Makine Türü</th>
+                                                <th>Firma / Marka</th>
+                                                <th>Makine No</th>
+                                                <th>Model Yılı</th>
+                                                <th>Kayıt Tarihi</th>
+                                                <th>Dept ID</th>
+                                                <th class="text-center" style="width: 90px;">İşlem</th>
+                                                <th class="text-center" style="width: 90px;">Etiket</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="machines-tbody">
+                                            <!-- Dynamic rows loaded via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!--  BAKIM YÖNETİMİ MODÜLÜ - 3. YEDEK PARÇALAR -->
+                <!-- ========================================================================= -->
+                <div id="section-maintenance-spare-parts" class="erp-section">
+                    <div class="section-header-bar">
+                        <h2><i class="fas fa-gears"></i> Yedek Parça Envanteri</h2>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button class="btn-primary" id="btn-add-spare-part">
+                                <i class="fas fa-plus"></i> Yeni Yedek Parça Ekle
+                            </button>
+                            <button class="btn-sm" id="btn-export-spare-parts-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                            <button class="btn-sm" id="btn-export-spare-parts-pdf">
+                                <i class="fas fa-print"></i> PDF / Yazdır
+                            </button>
+                            <div class="search-box-container" style="position: relative;">
+                                <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px;"></i>
+                                <input type="text" id="spare-parts-search" class="filter-select" placeholder="Yedek parçalarda ara..." style="padding-left: 32px; width: 240px; border-radius: 20px; font-size: 12px; border: 1px solid var(--cream-border); background: var(--bg-card);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-boxes-stacked"></i> Parça Ve Sarf Malzeme Stokları</h5>
+                                <span class="header-badge">Yedek Parça Stok</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="custom-table" id="spare-parts-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" style="width: 50px;">S.No</th>
+                                                <th>Makine Türü</th>
+                                                <th>Yedek Parça Adı</th>
+                                                <th>Adet</th>
+                                                <th>Temin Süresi</th>
+                                                <th>Min Stok</th>
+                                                <th>Max Stok</th>
+                                                <th>Tarih</th>
+                                                <th>Muhasebe Kodu</th>
+                                                <th class="text-center" style="width: 100px;">İşlem</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="spare-parts-tbody">
+                                            <!-- Dynamic rows loaded via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="notification-panel" id="notification-panel">
+        <div class="notif-header">
+            <h6>Bildirimler</h6>
+            <button class="notif-clear-btn" id="notif-clear-btn">Tümünü Okundu İşaretle</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+            <div class="notif-item unread" data-id="1">
+                <div class="notif-icon bg-bordo"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="notif-content">
+                    <p><strong>Kritik Stok Uyarısı:</strong> PE Granül stok seviyesi minimum altına düştü.</p>
+                    <span class="notif-time">5 dakika önce</span>
+                </div>
+                <button class="notif-dismiss" title="Kaldır">×</button>
+            </div>
+            <div class="notif-item unread" data-id="2">
+                <div class="notif-icon bg-green"><i class="fas fa-check-circle"></i></div>
+                <div class="notif-content">
+                    <p><strong>Sipariş Tamamlandı:</strong> #SIP-2026-0141 TOGG siparişi sevkiyata hazır.</p>
+                    <span class="notif-time">23 dakika önce</span>
+                </div>
+                <button class="notif-dismiss" title="Kaldır">×</button>
+            </div>
+            <div class="notif-item unread" data-id="3">
+                <div class="notif-icon bg-amber"><i class="fas fa-clock"></i></div>
+                <div class="notif-content">
+                    <p><strong>Onay Bekliyor:</strong> 3M Türkiye hammadde satın alma talebi #SAT-0091.</p>
+                    <span class="notif-time">1 saat önce</span>
+                </div>
+                <button class="notif-dismiss" title="Kaldır">×</button>
+            </div>
+            <div class="notif-item" data-id="4">
+                <div class="notif-icon bg-plum"><i class="fas fa-user-plus"></i></div>
+                <div class="notif-content">
+                    <p><strong>Yeni Personel:</strong> Murat Yılmaz, Üretim departmanına katıldı.</p>
+                    <span class="notif-time">3 saat önce</span>
+                </div>
+                <button class="notif-dismiss" title="Kaldır">×</button>
+            </div>
+            <div class="notif-item" data-id="5">
+                <div class="notif-icon bg-bordo"><i class="fas fa-file-signature"></i></div>
+                <div class="notif-content">
+                    <p><strong>NCR Açıldı:</strong> #NCR-047 TC2303 kalınlık tolerans dışı — Ayla M. atandı.</p>
+                    <span class="notif-time">5 saat önce</span>
+                </div>
+                <button class="notif-dismiss" title="Kaldır">×</button>
+            </div>
+        </div>
+        <div class="notif-footer">
+            <button id="notif-view-all">Tüm Bildirimleri Gör</button>
+        </div>
+    </div>
+
+
+    <div class="profile-dropdown" id="profile-dropdown">
+        <div class="profile-dropdown-header">
+            <div class="avatar-sm bg-blue" id="dropdown-profile-avatar">SA</div>
+            <div>
+                <div class="pd-name" id="dropdown-profile-name">Sevinç Aslanova</div>
+                <div class="pd-email" id="dropdown-profile-email">erp@burbant.com</div>
+            </div>
+        </div>
+        <div class="profile-dropdown-body">
+            <a href="javascript:void(0);" class="pd-item pd-logout" id="pd-logout"><i
+                    class="fas fa-right-from-bracket"></i> Çıkış Yap</a>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-container" id="modal-container">
+            <div class="modal-header">
+                <h4 id="modal-title">Yeni Kayıt</h4>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modal-cancel">İptal</button>
+                <button class="btn-primary" id="modal-submit"><i class="fas fa-check"></i> Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="toast-container" id="toast-container"></div>
+
+
+    <div class="settings-drawer" id="settings-drawer">
+        <div class="settings-drawer-header">
+            <h4><i class="fas fa-sliders-h"></i> Arayüz & Görünüm Ayarları</h4>
+            <button class="settings-drawer-close" id="settings-drawer-close">&times;</button>
+        </div>
+        <div class="settings-drawer-body">
+
+            <div class="settings-section">
+                <h5 class="settings-section-title">Tema Modu</h5>
+                <div class="theme-mode-options">
+                    <button class="theme-mode-btn active" id="theme-mode-light" data-mode="light">
+                        <i class="fas fa-sun"></i> Açık Tema
+                    </button>
+                    <button class="theme-mode-btn" id="theme-mode-dark" data-mode="dark">
+                        <i class="fas fa-moon"></i> Koyu Tema
+                    </button>
+                </div>
+            </div>
+
+
+
+            <div class="settings-section">
+                <h5 class="settings-section-title">Koşullu Renklendirme</h5>
+
+                <div class="toggle-control-item">
+                    <div class="toggle-control-label">
+                        <span>Yüksek Siparişleri Vurgula</span>
+                        <small>Değeri ₺1,000 üzerindeki siparişleri yeşil çerçeveler</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-high-value" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-control-item">
+                    <div class="toggle-control-label">
+                        <span>Düşük Stokları Vurgula</span>
+                        <small>Min. seviyenin altındaki stokları turuncu/kırmızı çerçeveler</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-low-stock" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-control-item">
+                    <div class="toggle-control-label">
+                        <span>Rozetleri Renklendir</span>
+                        <small>Durum rozetlerini durum renginde doldurur</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-colored-badges" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="settings-drawer-overlay" id="settings-drawer-overlay"></div>
+
+    <!-- ========================================================================= -->
+    <!--  AI VOICE & CHAT ASSISTANT WIDGET (OTONOM DEPO & ERP ASİSTANI)           -->
+    <!-- ========================================================================= -->
+    <style>
+        .ai-assistant-fab {
+            position: fixed; right: 28px; bottom: 28px; z-index: 9999;
+            width: 58px; height: 58px; border-radius: 50%;
+            background: linear-gradient(135deg, #00e5b8, #3b82f6);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #000; font-size: 26px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 30px rgba(0, 229, 184, 0.45);
+            transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .ai-assistant-fab:hover { transform: scale(1.1); box-shadow: 0 10px 40px rgba(0, 229, 184, 0.65); }
+        .ai-assistant-fab.recording {
+            background: linear-gradient(135deg, #f43f5e, #fbbf24);
+            box-shadow: 0 0 40px rgba(244, 63, 94, 0.8);
+            animation: aiPulse 1s infinite;
+        }
+        @keyframes aiPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+        .ai-drawer {
+            position: fixed; right: 28px; bottom: 98px; z-index: 9998;
+            width: 380px; height: 540px; border-radius: 16px;
+            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 229, 184, 0.3);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.6);
+            display: none; flex-direction: column; overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            animation: aiSlideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .ai-drawer.active { display: flex; }
+        @keyframes aiSlideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+        .ai-header {
+            padding: 16px 20px; background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .ai-header-title { font-size: 14px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .ai-close-btn { background: none; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; }
+        .ai-close-btn:hover { color: #fff; }
+
+        .ai-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .ai-msg { max-width: 85%; padding: 12px 14px; border-radius: 12px; font-size: 12px; line-height: 1.5; }
+        .ai-msg-user { align-self: flex-end; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.4); color: #fff; }
+        .ai-msg-bot { align-self: flex-start; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #f1f5f9; white-space: pre-wrap; }
+
+        .ai-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 8px; }
+        .ai-input { flex: 1; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 12px; outline: none; }
+        .ai-input:focus { border-color: #00e5b8; }
+        .ai-send { padding: 0 16px; border-radius: 8px; background: #00e5b8; border: none; color: #000; font-weight: 700; cursor: pointer; font-size: 12px; }
+
+        .ai-quick-chips { padding: 8px 14px; display: flex; gap: 6px; overflow-x: auto; background: rgba(0,0,0,0.2); }
+        .ai-chip { padding: 5px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; font-size: 10px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .ai-chip:hover { border-color: #00e5b8; color: #00e5b8; background: rgba(0,229,184,0.1); }
+
+        .ai-mic-btn {
+            width: 38px; height: 38px; border-radius: 8px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .ai-mic-btn:hover { background: rgba(0, 229, 184, 0.2); border-color: #00e5b8; }
+        .ai-mic-btn.active {
+            background: #f43f5e !important; border-color: #f43f5e !important;
+            color: #fff !important; animation: aiPulse 1s infinite;
+        }
+    </style>
+
+    <button class="ai-assistant-fab" id="ai-fab" onclick="toggleAiDrawer()" title="Otonom AI Asistan">🤖</button>
+
+    <div class="ai-drawer" id="ai-drawer">
+        <div class="ai-header">
+            <div class="ai-header-title">
+                🤖 Burbant ERP AI Asistanı
+                <span id="ai-mic-status" style="font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(0,229,184,0.15); color: #00e5b8; font-weight: 600;">⚪ Beklemede</span>
+            </div>
+            <button class="ai-close-btn" onclick="toggleAiDrawer()">✕</button>
+        </div>
+        <div class="ai-quick-chips">
+            <div class="ai-chip" onclick="sendAiQuick('İK modülünü aç ve yeni personel ekle')">👤 Yeni Personel</div>
+            <div class="ai-chip" onclick="sendAiQuick('150 adet Thinsulate teslim alındı stok gir')">📦 Stok Giriş</div>
+            <div class="ai-chip" onclick="sendAiQuick('Ford Otosan için yeni sipariş oluştur')">🛒 Sipariş Aç</div>
+            <div class="ai-chip" onclick="sendAiQuick('Satın alma modülünü göster')">🛍️ Satın Alma</div>
+        </div>
+        <div class="ai-body" id="ai-msgs">
+            <div class="ai-msg ai-msg-bot">Merhaba! Ben ERP Yapay Zeka Asistanınız. 🤖
+
+Siz dokunmadan **"ASİSTAN"** diye seslenebilir, aşağıdaki 🎙️ mikrofon butonuna tıklayıp konuşabilir veya doğrudan komut yazabilirsiniz:
+• *"Asistan insan kaynakları modülünü aç"*
+• *"Asistan yeni arıza bildir"*
+• *"Asistan makineleri göster"*</div>
+        </div>
+        <div class="ai-footer">
+            <input type="text" class="ai-input" id="ai-in" placeholder="'ASİSTAN' diye seslenin veya komut yazın..." onkeydown="if(event.key==='Enter') sendAiText()">
+            <button class="ai-mic-btn" id="ai-mic-btn" onclick="toggleMic()" title="Sesli Dinlemeyi Aç / Kapat">🎙️</button>
+            <button class="ai-send" onclick="sendAiText()">Gönder</button>
+        </div>
+    </div>
+
+    <script>
+    function playChime(freq = 1200) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.value = freq;
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.15);
+            osc.stop(ctx.currentTime + 0.15);
+        } catch(e){}
+    }
+
+    function toggleAiDrawer() {
+        const drawer = document.getElementById('ai-drawer');
+        drawer.classList.toggle('active');
+    }
+
+    function addAiMsg(text, isUser) {
+        const box = document.getElementById('ai-msgs');
+        if (!box) return;
+        const div = document.createElement('div');
+        div.className = 'ai-msg ' + (isUser ? 'ai-msg-user' : 'ai-msg-bot');
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function clearAiChatHistory() {
+        const box = document.getElementById('ai-msgs');
+        if (!box) return;
+        box.innerHTML = `
+            <div class="ai-msg ai-msg-bot">Merhaba! Ben ERP Yapay Zeka Asistanınız. 🤖<br><br>
+            Sohbet geçmişi ve tüm mesajlar temizlendi. 🗑️<br><br>
+            Size nasıl yardımcı olabilirim?</div>
+        `;
+    }
+    window.clearAiChatHistory = clearAiChatHistory;
+
+    function sendAiQuick(txt) {
+        sendAiCmd(txt);
+    }
+
+    function sendAiText() {
+        const input = document.getElementById('ai-in');
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        sendAiCmd(val);
+    }
+
+    function sendAiCmd(cmdText) {
+        document.getElementById('ai-drawer').classList.add('active');
+        addAiMsg(cmdText, true);
+
+        let activeForm = 'general';
+        const modalOverlay = document.getElementById('modal-overlay');
+        const isModalVisible = modalOverlay && (modalOverlay.classList.contains('active') || modalOverlay.classList.contains('open') || (modalOverlay.style.display !== 'none' && modalOverlay.style.display !== ''));
+
+        if (isModalVisible) {
+            if (document.getElementById('production-qty') || document.getElementById('production-product')) {
+                activeForm = 'production';
+            } else if (document.getElementById('sales-is-emri-no') || document.getElementById('sales-firma')) {
+                activeForm = 'sales';
+            } else if (document.getElementById('hr-firstname') || document.getElementById('hr-tc')) {
+                activeForm = 'hr';
+            } else if (document.getElementById('purchasing-supplier') || document.getElementById('purchasing-material')) {
+                activeForm = 'purchasing';
+            } else if (document.getElementById('finance-type') || document.getElementById('finance-amount')) {
+                activeForm = 'finance';
+            } else if (document.getElementById('warehouse-code') || document.getElementById('warehouse-qty')) {
+                activeForm = 'warehouse';
+            }
+        }
+
+        // Açık Modal Kontrolü (Personel / Ürün Modalları)
+        if (activeForm === 'general') {
+            const empModal = document.getElementById('modal-add-employee') || document.querySelector('.modal-add-employee') || document.getElementById('hr-modal');
+            if (empModal && (empModal.classList.contains('active') || empModal.classList.contains('open') || empModal.style.display === 'block')) {
+                activeForm = 'hr';
+            }
+            const prodModal = document.getElementById('modal-add-product') || document.querySelector('.modal-add-product') || document.getElementById('warehouse-modal');
+            if (prodModal && (prodModal.classList.contains('active') || prodModal.classList.contains('open') || prodModal.style.display === 'block')) {
+                activeForm = 'product';
+            }
+            if (document.getElementById('m-code') || document.getElementById('m-name')) {
+                activeForm = 'maintenance';
+            }
+        }
+
+        // İframe içinde Gerçekten Form Açık mı Kontrolü (Sadece /yeni, /duzenle URL'leri form kabul edilir)
+        if (activeForm === 'general') {
+            const iframes = document.querySelectorAll('iframe');
+            for (let iframe of iframes) {
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    if (iframeDoc && iframe.offsetWidth > 0 && iframe.offsetHeight > 0) {
+                        const url = (iframe.contentWindow.location.href || '').toLowerCase();
+                        if (url.includes('/urun/yeni') || url.includes('/urun/duzenle')) {
+                            activeForm = 'product';
+                        } else if (url.includes('/personel/yeni') || url.includes('/personel/duzenle')) {
+                            activeForm = 'hr';
+                        } else if (url.includes('/is-emri/yeni') || url.includes('/is-emri/duzenle')) {
+                            activeForm = 'production';
+                        } else if (url.includes('/siparis/yeni') || url.includes('/siparis/duzenle')) {
+                            activeForm = 'sales';
+                        }
+                    }
+                } catch(e){}
+            }
+        }
+
+        fetch('/api/ai-assistant', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ command: cmdText, active_form: activeForm })
+        })
+        .then(r => r.json())
+        .then(data => {
+            addAiMsg(data.message, false);
+            playChime(1400);
+
+            if (data.clear_chat_history || data.intent === 'GECMISI_SIL') {
+                setTimeout(function() {
+                    clearAiChatHistory();
+                }, 500);
+            }
+
+            if (data.set_active_form) {
+                window.currentActiveForm = data.set_active_form;
+            }
+            if (data.close_active_modal || data.reset_active_form) {
+                window.currentActiveForm = 'general';
+            }
+
+            // 1. Modül / Sayfa Yönlendirmesi Yap
+            if (data.navigate_section) {
+                if (typeof window.navigateToSection === 'function') {
+                    window.navigateToSection(data.navigate_section);
+                } else {
+                    const targetLink = document.querySelector(`[data-section="${data.navigate_section}"] a`) ||
+                                      document.querySelector(`[data-section="${data.navigate_section}"]`);
+                    if (targetLink) targetLink.click();
+                }
+            }
+
+            // 1b. Depo iframe'ine doğrudan URL yükle (Yeni Ürün Ekle sayfasına git)
+            if (data.navigate_iframe_url) {
+                // Önce warehouse seksiyonuna geç
+                const warehouseLink = document.querySelector('[data-section="warehouse"] a') ||
+                                     document.querySelector('[data-section="warehouse"]');
+                if (warehouseLink) warehouseLink.click();
+                // Kısa bekleme sonra iframe src'sini ayarla
+                setTimeout(() => {
+                    const depoIframe = document.getElementById('depo-iframe');
+                    if (depoIframe) {
+                        depoIframe.src = data.navigate_iframe_url;
+                    } else {
+                        // iframe bulunamazsa yeni pencere aç
+                        window.open(data.navigate_iframe_url, '_blank');
+                    }
+                }, 350);
+            }
+
+            // 2. Arayüzde Blok Seçimi Yap (A Bloğu, B Bloğu)
+            if (data.select_block) {
+                const blockEls = document.querySelectorAll('.block-card, .depo-block-item, [data-block]');
+                blockEls.forEach(b => {
+                    if (b.textContent.includes(data.select_block)) {
+                        b.click();
+                        b.classList.add('selected-block');
+                    }
+                });
+            }
+
+            // 3. Form Modal Aç
+            if (data.open_modal) {
+                const modalMap = {
+                    'modal-add-employee': 'hr',
+                    'btn-add-employee': 'hr',
+                    'personel': 'hr',
+                    'modal-add-product': 'warehouse',
+                    'btn-add-product': 'warehouse',
+                    'urun': 'warehouse',
+                    'modal-add-order': 'sales',
+                    'siparis': 'sales',
+                    'btn-add-maintenance-log': 'btn-add-maintenance-log',
+                    'btn-add-machine': 'btn-add-machine',
+                    'btn-add-spare-part': 'btn-add-spare-part'
+                };
+
+                const targetKey = modalMap[data.open_modal] || data.open_modal;
+
+                if (typeof window.openModal === 'function') {
+                    window.openModal(targetKey);
+                } else if (typeof window.openERPModal === 'function') {
+                    window.openERPModal(targetKey);
+                }
+
+                const actionBtn = document.getElementById(data.open_modal) || document.getElementById(targetKey);
+                if (actionBtn) {
+                    try { actionBtn.click(); } catch(e){}
+                } else {
+                    const modalEl = document.getElementById(data.open_modal) || document.querySelector('.' + data.open_modal);
+                    if (modalEl) {
+                        modalEl.classList.add('active');
+                        modalEl.classList.add('open');
+                        modalEl.style.display = 'block';
+                    }
+                }
+
+                // Düzenleme Intent'i geldiyse Modal Başlığını Düzenle olarak güncelle
+                if (data.intent && data.intent.includes('DUZENLE')) {
+                    setTimeout(() => {
+                        const modalTitle = document.getElementById('modal-title');
+                        if (modalTitle) {
+                            if (data.intent === 'MAKINE_DUZENLE') modalTitle.textContent = "⚙️ Makine Bilgilerini Düzenle";
+                            else if (data.intent === 'PERSONEL_DUZENLE') modalTitle.textContent = "👥 Personel Bilgilerini Düzenle";
+                            else if (data.intent === 'URUN_DUZENLE') modalTitle.textContent = "📦 Ürün Bilgilerini Düzenle";
+                        }
+                    }, 50);
+                }
+            }
+
+            if (data.trigger_print) {
+                setTimeout(function() { window.print(); }, 400);
+            }
+            if (data.trigger_print_label) {
+                setTimeout(function() {
+                    if (typeof window.openPrintLabelModal === 'function') {
+                        window.openPrintLabelModal();
+                    } else {
+                        window.print();
+                    }
+                }, 400);
+            }
+
+            // 4. Form Inputlarını Sesle Doldur (Main Page & iframe Support + Alias Mapping)
+            if (data.prefill_data) {
+                const ALIASES = {
+                    'code': ['etiket_kodu', 'karekod', 'warehouse-code', 'code', 'm-code', 'machine_code'],
+                    'etiket_kodu': ['etiket_kodu', 'karekod', 'warehouse-code', 'code'],
+                    'karekod': ['etiket_kodu', 'karekod', 'warehouse-code', 'code'],
+                    'warehouse-code': ['etiket_kodu', 'karekod', 'warehouse-code', 'code'],
+                    'machine_name': ['m-name', 'machine_name', 'name'],
+                    'm-name': ['m-name', 'machine_name', 'name'],
+                    'machine_code': ['m-code', 'machine_code', 'code'],
+                    'm-code': ['m-code', 'machine_code', 'code'],
+                    'machine_type': ['m-type', 'machine_type', 'type'],
+                    'm-type': ['m-type', 'machine_type', 'type'],
+                    'quantity': ['total_quantity', 'remaining_quantity', 'warehouse-qty', 'sales-quantity', 'quantity', 'production-qty', 'purchasing-qty'],
+                    'total_quantity': ['total_quantity', 'remaining_quantity', 'warehouse-qty', 'quantity'],
+                    'remaining_quantity': ['total_quantity', 'remaining_quantity', 'quantity'],
+                    'warehouse-qty': ['total_quantity', 'remaining_quantity', 'warehouse-qty', 'quantity'],
+                    'product_name': ['product_name', 'warehouse-material', 'production-product', 'sales-urun', 'name'],
+                    'warehouse-material': ['product_name', 'warehouse-material', 'name'],
+                    'production_date': ['production_date', 'production-date', 'warehouse-date', 'uretim_tarihi'],
+                    'production-date': ['production_date', 'production-date', 'warehouse-date', 'uretim_tarihi'],
+                    'warehouse-date': ['production_date', 'production-date', 'warehouse-date', 'uretim_tarihi'],
+                    'warehouse-location': ['warehouse_address', 'warehouse-location', 'warehouse_location', 'location', 'konum', 'warehouse-address'],
+                    'warehouse_address': ['warehouse_address', 'warehouse-location', 'warehouse_location', 'location', 'konum', 'warehouse-address'],
+                    'location': ['warehouse_address', 'warehouse-location', 'warehouse_location', 'location', 'konum', 'warehouse-address'],
+                    'konum': ['warehouse_address', 'warehouse-location', 'warehouse_location', 'location', 'konum', 'warehouse-address'],
+                    'block_description': ['block_description', 'block-description', 'description', 'aciklama', 'depo_aciklamasi'],
+                    'description': ['block_description', 'block-description', 'description', 'aciklama', 'depo_aciklamasi'],
+                    'aciklama': ['block_description', 'block-description', 'description', 'aciklama', 'depo_aciklamasi'],
+                    'shelf_count': ['shelf_count', 'raf_sayisi', 'shelf-count'],
+                    'floor_count': ['floor_count', 'kat_sayisi', 'floor-count'],
+                    'total_capacity': ['total_capacity', 'toplam_kapasite', 'capacity'],
+                    'm-company': ['m-company', 'company', 'firm'],
+                    'm-no': ['m-no', 'machine_no'],
+                    'm-year': ['m-year', 'machine_year'],
+                    'm-spare-id': ['m-spare-id', 'spare_machine_id'],
+                    'm-dept-id': ['m-dept-id', 'department_id'],
+                    'm-date': ['m-date', 'entry_date'],
+                    'm-dept': ['m-dept', 'department']
+                };
+
+                for (let [key, val] of Object.entries(data.prefill_data)) {
+                    if (val !== undefined && val !== null) {
+                        let targetKeys = ALIASES[key] || [key];
+                        let inputEls = [];
+
+                        targetKeys.forEach(k => {
+                            const els = document.querySelectorAll(`input[name="${k}"], select[name="${k}"], #${k}`);
+                            els.forEach(el => { if (!inputEls.includes(el)) inputEls.push(el); });
+                        });
+                        
+                        const iframes = document.querySelectorAll('iframe');
+                        for (let iframe of iframes) {
+                            try {
+                                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                                if (iframeDoc) {
+                                    targetKeys.forEach(k => {
+                                        const iframeInputs = iframeDoc.querySelectorAll(`input[name="${k}"], select[name="${k}"], #${k}`);
+                                        iframeInputs.forEach(el => { if (!inputEls.includes(el)) inputEls.push(el); });
+                                    });
+                                }
+                            } catch(e){}
+                        }
+
+                        inputEls.forEach(inputEl => {
+                            if (inputEl.tagName === 'SELECT') {
+                                const targetVal = String(val).trim().toLowerCase();
+                                let selectedOpt = null;
+
+                                // 1. Birebir tam eşleşme önceliği (Örn: "Yönetim" === "Yönetim")
+                                for (let opt of inputEl.options) {
+                                    const optVal = opt.value.trim().toLowerCase();
+                                    const optTxt = opt.text.trim().toLowerCase();
+                                    if (optVal === targetVal || optTxt === targetVal) {
+                                        selectedOpt = opt;
+                                        break;
+                                    }
+                                }
+
+                                // 2. Tam eşleşme yoksa kısmi eşleşme (Fallback)
+                                if (!selectedOpt) {
+                                    for (let opt of inputEl.options) {
+                                        const optVal = opt.value.trim().toLowerCase();
+                                        const optTxt = opt.text.trim().toLowerCase();
+                                        if (optTxt.includes(targetVal) || optVal.includes(targetVal)) {
+                                            selectedOpt = opt;
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                if (selectedOpt) {
+                                    inputEl.value = selectedOpt.value;
+                                } else {
+                                    inputEl.value = val;
+                                }
+                            } else {
+                                inputEl.value = val;
+                            }
+                            inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+                            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+                            inputEl.style.transition = 'all 0.3s ease';
+                            inputEl.style.borderColor = '#10b981';
+                            inputEl.style.boxShadow = '0 0 10px rgba(16, 185, 129, 0.5)';
+                            setTimeout(() => {
+                                inputEl.style.borderColor = '';
+                                inputEl.style.boxShadow = '';
+                            }, 2500);
+                        });
+                    }
+                }
+            }
+
+            // 5. Form Kaydet Komutu geldiyse görünürdeki formu veya iframe formunu kaydet/gönder
+            if (data.submit_active_form) {
+                let submitted = false;
+
+                // A) Önce İframe İçindeki Açık Form Var Mı Bak (Depo / Ürün / Blok Formları)
+                const iframes = document.querySelectorAll('iframe');
+                for (let iframe of iframes) {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        if (iframeDoc && iframe.offsetWidth > 0 && iframe.offsetHeight > 0) {
+                            const iframeSubmitBtn = iframeDoc.querySelector('form button[type="submit"], form input[type="submit"], button.btn-primary');
+                            const iframeForm = iframeDoc.querySelector('form');
+                            if (iframeSubmitBtn) {
+                                iframeSubmitBtn.click();
+                                submitted = true;
+                                break;
+                            } else if (iframeForm) {
+                                iframeForm.requestSubmit ? iframeForm.requestSubmit() : iframeForm.submit();
+                                submitted = true;
+                                break;
+                            }
+                        }
+                    } catch(e){}
+                }
+
+                // B) İframe'de form yoksa Görünür Modal Dialog Formlarına Bak (Personel / Sipariş / Makine)
+                if (!submitted) {
+                    const activeModal = document.querySelector('.modal.active, .modal.open, [class*="modal"].active, [class*="modal"].open');
+                    if (activeModal && activeModal.style.display !== 'none') {
+                        const modalForm = activeModal.querySelector('form');
+                        const modalSubmitBtn = activeModal.querySelector('#modal-submit, [type="submit"], button.btn-primary');
+                        if (modalSubmitBtn) {
+                            modalSubmitBtn.click();
+                            submitted = true;
+                        } else if (modalForm) {
+                            modalForm.requestSubmit ? modalForm.requestSubmit() : modalForm.submit();
+                            submitted = true;
+                        }
+                    }
+                }
+
+                // C) Fallback
+                if (!submitted) {
+                    const fallbackForm = document.querySelector('form');
+                    if (fallbackForm) {
+                        fallbackForm.requestSubmit ? fallbackForm.requestSubmit() : fallbackForm.submit();
+                    }
+                }
+            }
+
+            // 5b. Form/Modal İptal veya Kapat Komutu geldiyse
+            if (data.close_active_modal) {
+                const modalOverlay = document.getElementById('modal-overlay');
+                if (modalOverlay) modalOverlay.classList.remove('open');
+
+                const activeModals = document.querySelectorAll('.modal.active, .modal.open, [class*="modal"].active, [class*="modal"].open, #custom-modal');
+                activeModals.forEach(m => {
+                    m.classList.remove('active', 'open');
+                    m.style.display = 'none';
+                });
+
+                const cancelBtn = document.getElementById('modal-cancel') || document.getElementById('modal-close');
+                if (cancelBtn) { try { cancelBtn.click(); } catch(e){} }
+
+                const iframes = document.querySelectorAll('iframe');
+                for (let iframe of iframes) {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        if (iframeDoc) {
+                            const explicitCancelBtn = iframeDoc.querySelector('#btn-cancel, #modal-cancel, .btn-close, button.btn-cancel');
+                            if (explicitCancelBtn) {
+                                explicitCancelBtn.click();
+                            }
+                        }
+                    } catch(e){}
+                }
+            }
+
+            // 5c. Form Sıfırla / Temizle geldiyse
+            if (data.reset_active_form) {
+                const forms = document.querySelectorAll('form');
+                forms.forEach(f => { try { f.reset(); } catch(e){} });
+
+                const iframes = document.querySelectorAll('iframe');
+                for (let iframe of iframes) {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        if (iframeDoc) {
+                            const iframeForms = iframeDoc.querySelectorAll('form');
+                            iframeForms.forEach(f => { try { f.reset(); } catch(e){} });
+                        }
+                    } catch(e){}
+                }
+            }
+
+            // 5d. Chatbot'u Kapat geldiyse (görüşürüz / kendini kapat)
+            if (data.close_chatbot) {
+                if (typeof isListeningActive !== 'undefined') isListeningActive = false;
+                if (typeof activeTimer !== 'undefined' && activeTimer) clearTimeout(activeTimer);
+                if (typeof setMicStatus === 'function') setMicStatus('ready', '⚪ Beklemede');
+                
+                const inputEl = document.getElementById('ai-in');
+                if (inputEl) inputEl.placeholder = "'ASİSTAN' diye seslenin veya komut yazın...";
+
+                setTimeout(() => {
+                    const drawer = document.getElementById('ai-drawer');
+                    if (drawer) drawer.classList.remove('active');
+                }, 1200);
+            }
+
+            // 5e. Beklemeye Al / Dinlemeyi Bırak geldiyse (tamam / bekle)
+            if (data.stop_listening) {
+                if (typeof isListeningActive !== 'undefined') isListeningActive = false;
+                if (typeof activeTimer !== 'undefined' && activeTimer) clearTimeout(activeTimer);
+                if (typeof setMicStatus === 'function') setMicStatus('ready', '⚪ Beklemede');
+
+                const inputEl = document.getElementById('ai-in');
+                if (inputEl) inputEl.placeholder = "'ASİSTAN' diye seslenin veya komut yazın...";
+            }
+
+            // 5f. Tema Ayarlama geldiyse
+            if (data.set_theme) {
+                if (data.set_theme === 'dark') {
+                    const btnDark = document.getElementById('theme-mode-dark');
+                    if (btnDark) {
+                        btnDark.click();
+                    } else {
+                        document.body.classList.add('dark-mode');
+                        localStorage.setItem('erp-theme-mode', 'dark');
+                    }
+                    const iframes = document.querySelectorAll('iframe');
+                    iframes.forEach(iframe => {
+                        try {
+                            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                            if (iframeDoc) iframeDoc.body.classList.add('dark-mode');
+                        } catch(e){}
+                    });
+                } else if (data.set_theme === 'light') {
+                    const btnLight = document.getElementById('theme-mode-light');
+                    if (btnLight) {
+                        btnLight.click();
+                    } else {
+                        document.body.classList.remove('dark-mode');
+                        localStorage.setItem('erp-theme-mode', 'light');
+                    }
+                    const iframes = document.querySelectorAll('iframe');
+                    iframes.forEach(iframe => {
+                        try {
+                            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                            if (iframeDoc) iframeDoc.body.classList.remove('dark-mode');
+                        } catch(e){}
+                    });
+                }
+            }
+
+            // 6. Diyalog Açıkken veya Form Varken Dinleme Modunu 15 Saniye Uzat (Devam Eden Konuşma Modu)
+            if (!data.stop_listening && !data.close_chatbot && typeof activateVoiceCommandMode === 'function') {
+                activateVoiceCommandMode(15000);
+            }
+
+            // 7. ERP İstatistiklerini Yenile
+            if (data.db_updated && typeof loadDashboardStats === 'function') {
+                loadDashboardStats();
+            }
+        })
+        .catch(err => {
+            addAiMsg("❌ İşlem hatası: " + err, false);
+        });
+    }
+
+    let speechRecognitionInstance = null;
+    let isMicManualActive = false;
+
+    function setMicStatus(status, label) {
+        const statusEl = document.getElementById('ai-mic-status');
+        const micBtn = document.getElementById('ai-mic-btn');
+        if (statusEl) statusEl.textContent = label;
+        if (micBtn) {
+            if (status === 'active') {
+                micBtn.classList.add('active');
+            } else {
+                micBtn.classList.remove('active');
+            }
+        }
+    }
+
+    function toggleMic() {
+        if (!speechRecognitionInstance) {
+            addAiMsg("⚠️ Tarayıcınız ses tanıma özelliğini desteklemiyor.", false);
+            return;
+        }
+        if (isMicManualActive) {
+            isMicManualActive = false;
+            try { speechRecognitionInstance.stop(); } catch(e){}
+            setMicStatus('ready', '⚪ Beklemede');
+        } else {
+            isMicManualActive = true;
+            try { speechRecognitionInstance.start(); } catch(e){}
+            setMicStatus('active', '🎙️ Dinliyor...');
+        }
+    }
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let rec = new SpeechRec();
+        rec.lang = 'tr-TR'; 
+        rec.continuous = false;
+        rec.interimResults = true;
+        speechRecognitionInstance = rec;
+
+        let isListeningActive = false;
+        let activeTimer = null;
+        let isProcessing = false;
+        let silenceTimer = null;
+        let lastCapturedCmd = '';
+
+        function startListening() {
+            try {
+                rec.start();
+                setMicStatus(isListeningActive ? 'active' : 'ready', isListeningActive ? '🎙️ Dinliyor...' : '⚪ Beklemede');
+            } catch(e) {}
+        }
+
+        function activateVoiceCommandMode(durationMs) {
+            isListeningActive = true;
+            document.getElementById('ai-drawer').classList.add('active');
+            playChime(1200);
+            setTimeout(() => playChime(1600), 120);
+            setMicStatus('active', '🎙️ Dinliyor...');
+
+            const inputEl = document.getElementById('ai-in');
+            if (inputEl) {
+                inputEl.placeholder = "🎙️ Dinliyorum, emrinizi söyleyin...";
+                inputEl.value = "";
+            }
+
+            if (activeTimer) clearTimeout(activeTimer);
+            activeTimer = setTimeout(() => {
+                isListeningActive = false;
+                setMicStatus('ready', '⚪ Beklemede');
+                if (inputEl) inputEl.placeholder = "'ASİSTAN' diye seslenin veya komut yazın...";
+            }, durationMs || 10000);
+        }
+
+        window.activateVoiceCommandMode = activateVoiceCommandMode;
+
+        function executeVoiceCommand(cmdToRun) {
+            if (!cmdToRun || cmdToRun.length < 2 || isProcessing) return;
+            isProcessing = true;
+            isListeningActive = false;
+            if (activeTimer) clearTimeout(activeTimer);
+            if (silenceTimer) {
+                clearTimeout(silenceTimer);
+                silenceTimer = null;
+            }
+
+            console.log("🚀 Çalıştırılan Sesli Komut:", cmdToRun);
+            document.getElementById('ai-drawer').classList.add('active');
+            playChime(1400);
+
+            sendAiCmd(cmdToRun);
+
+            const inputEl = document.getElementById('ai-in');
+            if (inputEl) {
+                inputEl.value = "";
+                inputEl.placeholder = "'ASİSTAN' diye seslenin veya komut yazın...";
+            }
+
+            setMicStatus('ready', '⚪ Beklemede');
+            setTimeout(() => { isProcessing = false; }, 1200);
+        }
+
+        rec.onresult = function(e) {
+            let transcript = '';
+            let isFinal = false;
+
+            for (let i = 0; i < e.results.length; ++i) {
+                transcript += e.results[i][0].transcript;
+                if (e.results[i].isFinal) {
+                    isFinal = true;
+                }
+            }
+
+            const tr = transcript.trim();
+            if (!tr) return;
+
+            const cleanTr = tr.replace(/[.,!?:;]/g, '').trim();
+            const lowerTr = cleanTr.toLocaleLowerCase('tr-TR');
+
+            const hasWakeWord = /^(?:hey asistan|asistanım|asistan|hey burbant|burbant|hey depo)\b/i.test(lowerTr) || lowerTr.includes("asistan");
+            const cleanCmd = lowerTr
+                .replace(/^(?:hey asistan|asistanım|asistan|hey burbant|burbant|hey depo)\b\s*/i, '')
+                .trim();
+
+            lastCapturedCmd = cleanCmd || cleanTr;
+
+            if (!isListeningActive) {
+                if (hasWakeWord) {
+                    if (cleanCmd.length >= 2) {
+                        executeVoiceCommand(cleanCmd);
+                    } else if (isFinal) {
+                        activateVoiceCommandMode();
+                        addAiMsg("🎙️ Dinliyorum, ne yapmak istersiniz?", false);
+                    }
+                }
+                return;
+            }
+
+            const inputEl = document.getElementById('ai-in');
+            if (inputEl) inputEl.value = "🗣️ " + tr;
+
+            const targetCmd = cleanCmd || cleanTr;
+
+            if (silenceTimer) clearTimeout(silenceTimer);
+
+            if (isFinal && targetCmd.length >= 2) {
+                executeVoiceCommand(targetCmd);
+            } else if (targetCmd.length >= 2) {
+                silenceTimer = setTimeout(function() {
+                    if (lastCapturedCmd) {
+                        executeVoiceCommand(lastCapturedCmd);
+                    }
+                }, 1100);
+            }
+        };
+
+        rec.onerror = function(err) {
+            console.warn("Speech Rec Error:", err);
+            if (err.error === 'not-allowed' || err.error === 'service-not-allowed') {
+                setMicStatus('error', '⚠️ İzin Verilmedi');
+                addAiMsg("⚠️ Tarayıcı mikrofon erişim izni vermedi. Konuşmak için adres çubuğundaki mikrofon simgesinden izin verin.", false);
+            } else {
+                setTimeout(startListening, 800);
+            }
+        };
+
+        rec.onend = function() {
+            setTimeout(startListening, 300);
+        };
+
+        startListening();
+    }
+
+    // Theme logic and switch button initialization
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('erp-theme-mode') || 'light';
+        const isDark = savedTheme === 'dark';
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Apply dark mode to iframes on load if active
+        const iframes = document.querySelectorAll('iframe');
+        iframes.forEach(iframe => {
+            iframe.addEventListener('load', () => {
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    if (iframeDoc && localStorage.getItem('erp-theme-mode') === 'dark') {
+                        iframeDoc.body.classList.add('dark-mode');
+                    }
+                } catch(e){}
+            });
+        });
+    });
+    </script>
+
+    <!-- KAREKOD / BARKOD ETİKETİ BASKI MODALI -->
+    <div id="print-label-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center;">
+        <div class="modal-content" style="background:#fff; color:#000; max-width: 520px; width:90%; padding: 24px; border-radius: 12px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:16px;">
+                <h5 style="margin:0; font-weight:700; color:#1a1b1d;">🏷️ Karekod & İrsaliye Etiketi Yazdır</h5>
+                <button type="button" style="background:none; border:none; font-size:24px; cursor:pointer; color:#666;" onclick="closePrintLabelModal()">&times;</button>
+            </div>
+            
+            <div id="label-print-area" class="label-print-box">
+                <div style="text-align: center; border-bottom: 2px solid #a51c23; padding-bottom: 8px; margin-bottom: 12px;">
+                    <strong style="font-size: 16px; letter-spacing: 1.5px; color:#a51c23;">BURBANT ERP STOK & İRSALİYE ETİKETİ</strong><br>
+                    <span style="font-size: 11px; color:#555;">📁 Konum: \\10.10.1.20\ERP_File\Depo\Irsaliye</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                    <div><strong>İrsaliye / Belge No:</strong> <span id="label-doc-no">IRS-2026-0731</span></div>
+                    <div><strong>Tarih:</strong> <span id="label-date">31.07.2026</span></div>
+                </div>
+                <div style="font-size: 13px; margin-bottom: 8px;">
+                    <strong>Ürün / Materyal:</strong> <span id="label-item-name">Thinsulate TC2303 Akustik Yalıtım</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 10px;">
+                    <div><strong>Miktar:</strong> <span id="label-qty">500 m²</span></div>
+                    <div><strong>Konum / Depo:</strong> <span id="label-location">OSB ZEMİN - Blok 05</span></div>
+                </div>
+                <div style="text-align: center; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #ccc;">
+                    <div style="display: inline-block; background: #fdfdfd; padding: 10px 20px; border-radius: 6px; border: 1px solid #1a1b1d;">
+                        <div style="font-family: monospace; font-weight:bold; font-size: 22px; letter-spacing: 4px; color:#000;">||| | |||| ||| |||||</div>
+                        <span id="label-barcode-text" style="font-size: 12px; font-family:monospace; letter-spacing: 2px;">*BURBANT-IRS-20260731*</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-secondary" style="padding:8px 16px; border-radius:6px; border:1px solid #ccc; background:#f5f5f5; cursor:pointer;" onclick="closePrintLabelModal()">Kapat</button>
+                <button type="button" class="btn btn-primary" style="padding:8px 18px; border-radius:6px; background:#a51c23; color:#fff; border:none; cursor:pointer; font-weight:bold;" onclick="window.print()"><i class="bi bi-printer"></i> Etiketi Yazdır</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function openPrintLabelModal(data) {
+        const modal = document.getElementById('print-label-modal');
+        if (modal) {
+            if (data) {
+                if (data.doc_no) document.getElementById('label-doc-no').textContent = data.doc_no;
+                if (data.date) document.getElementById('label-date').textContent = data.date;
+                if (data.item_name) document.getElementById('label-item-name').textContent = data.item_name;
+                if (data.qty) document.getElementById('label-qty').textContent = data.qty;
+                if (data.location) document.getElementById('label-location').textContent = data.location;
+            }
+            modal.style.display = 'flex';
+        }
+    }
+    function closePrintLabelModal() {
+        const modal = document.getElementById('print-label-modal');
+        if (modal) modal.style.display = 'none';
+    }
+    window.openPrintLabelModal = openPrintLabelModal;
+    window.closePrintLabelModal = closePrintLabelModal;
+
+    window.erpNavHistory = [{ sectionId: 'dashboard', time: Date.now() }];
+
+    function recordERPNavigation(sectionId, modalId, iframeUrl) {
+        const last = window.erpNavHistory[window.erpNavHistory.length - 1];
+        if (!last || last.sectionId !== sectionId || last.modalId !== modalId || last.iframeUrl !== iframeUrl) {
+            window.erpNavHistory.push({
+                sectionId: sectionId,
+                modalId: modalId,
+                iframeUrl: iframeUrl,
+                time: Date.now()
+            });
+            if (window.erpNavHistory.length > 25) window.erpNavHistory.shift();
+        }
+    }
+
+    function goBackERP() {
+        // 1. Kapatılmamış herhangi bir modal pencere varsa önce onu kapat
+        const openModals = document.querySelectorAll('.modal.active, .modal.open, .modal[style*="display: block"], .modal[style*="display: flex"]');
+        let modalClosed = false;
+        openModals.forEach(m => {
+            if (m.id !== 'ai-drawer' && m.style.display !== 'none') {
+                m.style.display = 'none';
+                m.classList.remove('active', 'open');
+                modalClosed = true;
+            }
+        });
+        if (modalClosed) {
+            try { playChime(900); } catch(e){}
+            return true;
+        }
+
+        // 2. Navigasyon geçmişinde geri dön
+        if (window.erpNavHistory.length > 1) {
+            window.erpNavHistory.pop(); // Mevcut sayfayı çıkar
+            const prev = window.erpNavHistory[window.erpNavHistory.length - 1];
+            if (prev) {
+                if (prev.sectionId && typeof window.navigateToSection === 'function') {
+                    window.navigateToSection(prev.sectionId);
+                } else {
+                    const targetLink = document.querySelector(`[data-section="${prev.sectionId}"] a`) ||
+                                      document.querySelector(`[data-section="${prev.sectionId}"]`);
+                    if (targetLink) targetLink.click();
+                }
+                if (prev.iframeUrl) {
+                    const depoIframe = document.getElementById('depo-iframe');
+                    if (depoIframe) depoIframe.src = prev.iframeUrl;
+                }
+                try { playChime(1000); } catch(e){}
+                return true;
+            }
+        }
+
+        // 3. Fallback: Dashboard'a dön
+        if (typeof window.navigateToSection === 'function') {
+            window.navigateToSection('dashboard');
+        }
+        return false;
+    }
+
+    window.goBackERP = goBackERP;
+    window.recordERPNavigation = recordERPNavigation;
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.altKey && e.key === 'ArrowLeft') || (e.key === 'Escape' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')) {
+            window.goBackERP();
+        }
+    });
+    </script>
+    <script src="chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

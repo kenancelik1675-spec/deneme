@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Yeni Ürün Ekle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Ürün Ekle</h4>
+            <p class="text-muted small">Aşağıdaki bilgileri doldurarak <strong>{{ block.block_name }}</strong> bloğuna
+                yeni bir stok kalemi ekleyin.</p>
+            <hr>
+
+
+
+            <form action="/blok/{{ block.block_id }}/urun/yeni" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">KareKod No</label>
+                    <input type="text" id="etiket_kodu" name="etiket_kodu" list="etiket_suggestions"
+                        class="form-control" placeholder="Örn: E2E-X5" required>
+                    <datalist id="etiket_suggestions">
+                        {% for map in product_mappings %}
+                        <option value="{{ map.code }}" data-name="{{ map.name }}">{{ map.code }} ({{ map.name }})
+                        </option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Giriş No</label>
+                    <input type="text" name="giris_no" class="form-control" placeholder="Örn: G-1002">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ürün Adı</label>
+                    <input type="text" id="product_name" name="product_name" class="form-control"
+                        placeholder="Örn: Endüktif Sensör" required>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label fw-semibold">Toplam Miktar</label>
+                        <input type="number" id="total_quantity" name="total_quantity" class="form-control" min="0"
+                            value="0" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label fw-semibold">Kalan Miktar</label>
+                        <input type="number" id="remaining_quantity" name="remaining_quantity" class="form-control"
+                            min="0" value="0" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ölçü Birimi</label>
+                    <select id="selected_unit" name="selected_unit" class="form-select" required>
+                        <option value="m²">m²</option>
+                        <option value="Rulo">Rulo</option>
+                        <option value="Koli">Koli</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Üretim Tarihi</label>
+                    <input type="date" name="production_date" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Depo Adresi / Konumu</label>
+                    <input type="text" name="warehouse_address" class="form-control" placeholder="Raf-3, Kat-2">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Açıklama / Notlar</label>
+                    <textarea name="description" class="form-control" rows="3"
+                        placeholder="Parça detayları, sipariş numarası vb."></textarea>
+                </div>
+
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Kaydet</button>
+                    <a href="/blok/{{ block.block_id }}/urunler" class="btn btn-outline-secondary">İptal</a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('etiket_kodu').addEventListener('change', function () {
+        var val = this.value;
+        var opts = document.getElementById('etiket_suggestions').options;
+        for (var i = 0; i < opts.length; i++) {
+            if (opts[i].value === val) {
+                document.getElementById('product_name').value = opts[i].getAttribute('data-name');
+                break;
+            }
+        }
+    });
+
+    document.getElementById('total_quantity').addEventListener('input', function () {
+        document.getElementById('remaining_quantity').value = this.value;
+    });
+
+    function updateAllowedUnits(productName) {
+        if (!productName) return;
+        
+        fetch('/api/product/allowed-units?name=' + encodeURIComponent(productName))
+            .then(response => response.json())
+            .then(units => {
+                var selectEl = document.getElementById('selected_unit');
+                if (!selectEl) return;
+                selectEl.innerHTML = ''; 
+                
+                units.forEach(function(unit) {
+                    var option = document.createElement('option');
+                    option.value = unit;
+                    option.textContent = unit;
+                    selectEl.appendChild(option);
+                });
+            })
+            .catch(err => console.error("Birimler yüklenirken hata:", err));
+    }
+
+    document.getElementById('product_name').addEventListener('blur', function () {
+        var val = this.value.trim();
+        updateAllowedUnits(val);
+    });
+
+    document.getElementById('etiket_kodu').addEventListener('change', function () {
+        setTimeout(function() {
+            var val = document.getElementById('product_name').value.trim();
+            updateAllowedUnits(val);
+        }, 100);
+    });
+</script>
+{% endblock %}

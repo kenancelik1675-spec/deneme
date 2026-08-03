@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Depolar{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <div>
+        <h3 class="fw-bold mb-0">Depolar</h3>
+        <span class="text-muted small">Mevcut depoların listesi</span>
+    </div>
+    <a href="/otomasyon" class="btn btn-outline-secondary"><i class="bi bi-house-door me-1"></i> Panel</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 100px;">
+                        <a href="?sort_by=warehouse_id&sort_order={{ 'desc' if sort_by == 'warehouse_id' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>ID</span>
+                            {% if sort_by == 'warehouse_id' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="?sort_by=warehouse_name&sort_order={{ 'desc' if sort_by == 'warehouse_name' and sort_order == 'asc' else 'asc' }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between">
+                            <span>Depo Adı</span>
+                            {% if sort_by == 'warehouse_name' %}
+                                <i class="bi bi-chevron-{{ 'up' if sort_order == 'asc' else 'down' }} text-primary"></i>
+                            {% else %}
+                                <i class="bi bi-chevron-expand text-muted"></i>
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>Depo Açıklama</th>
+                    <th class="text-center" style="width: 150px; color: #495057;">Düzenle</th>
+                    <th class="text-center" style="width: 150px; color: #495057;">Bloklar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if warehouses %}
+                    {% for wh in warehouses %}
+                        <tr>
+                            <td class="fw-bold">{{ wh.warehouse_id }}</td>
+                            <td>{{ wh.warehouse_name }}</td>
+                            <td>{{ wh.warehouse_description or '-' }}</td>
+                            <td class="text-center">
+                                <a href="/depo/{{ wh.warehouse_id }}/duzenle" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-pencil-square"></i> Düzenle
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/depo/{{ wh.warehouse_id }}/bloklar" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-box-seam me-1"></i> Bloklar
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Kayıtlı depo bulunamadı.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
